@@ -1,0 +1,85 @@
+using BidrumStar.Judgement;
+using BidrumStar.Songs;
+
+namespace BidrumStar.Playing
+{
+    // Positions are distances from the judgement line, in units of the note width.
+    // 0 is on the line, positive is before the line and negative is after the line.
+    // displayProgress goes from 0.0 (just appeared) to 1.0 (about to disappear).
+
+    public readonly struct DisplayedNote
+    {
+        public StickType StickType { get; }
+        public PaneType PaneType { get; }
+        public float StartPosition { get; }
+
+        /// <summary>Null if it's not a hold note.</summary>
+        public float? EndPosition { get; }
+
+        /// <summary>Whether the note is being held now, or null if it's not a hold note.</summary>
+        public bool? Holding { get; }
+
+        /// <summary>Whether it's a hold note which was released early or never hit.</summary>
+        public bool IsMissed { get; }
+
+        public DisplayedNote(StickType stickType, PaneType paneType, float startPosition,
+            float? endPosition = null, bool? holding = null, bool isMissed = false)
+        {
+            StickType = stickType;
+            PaneType = paneType;
+            StartPosition = startPosition;
+            EndPosition = endPosition;
+            Holding = holding;
+            IsMissed = isMissed;
+        }
+    }
+
+    /// <summary>A note that is just hit, or held until the end, and is fading out.</summary>
+    public readonly struct DisplayedHitNote
+    {
+        public DisplayedNote Note { get; }
+        public float DisplayProgress { get; }
+
+        public DisplayedHitNote(DisplayedNote note, float displayProgress)
+        {
+            Note = note;
+            DisplayProgress = displayProgress;
+        }
+    }
+
+    public readonly struct DisplayedAccuracy
+    {
+        public HitAccuracy Accuracy { get; }
+        public float DisplayProgress { get; }
+
+        public DisplayedAccuracy(HitAccuracy accuracy, float displayProgress)
+        {
+            Accuracy = accuracy;
+            DisplayProgress = displayProgress;
+        }
+    }
+
+    public readonly struct DisplayedCombo
+    {
+        public int Combo { get; }
+        public float DisplayProgress { get; }
+
+        public DisplayedCombo(int combo, float displayProgress)
+        {
+            Combo = combo;
+            DisplayProgress = displayProgress;
+        }
+    }
+
+    public readonly struct DisplayedBeatGuideline
+    {
+        public float Position { get; }
+        public bool IsEvenBeat { get; }
+
+        public DisplayedBeatGuideline(float position, bool isEvenBeat)
+        {
+            Position = position;
+            IsEvenBeat = isEvenBeat;
+        }
+    }
+}

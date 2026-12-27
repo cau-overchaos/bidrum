@@ -15,10 +15,10 @@ namespace BidrumStar.Judgement
         private const double GoodTiming = 200;
         private const double BadTiming = 600;
 
-        private const int DefaultHealth = 1000;
+        internal const int DefaultHealth = 1000;
         private const int MaxScorePerNote = 1000;
 
-        private struct PendingNote
+        internal struct PendingNote
         {
             public StickType Stick;
             public PaneType Pane;
@@ -26,19 +26,23 @@ namespace BidrumStar.Judgement
 
             /// <summary>Hold duration in milliseconds, or null if it's a normal note.</summary>
             public int? Duration;
+
+            /// <summary>The timing until which a hold note must be held, or null if it's a normal note.</summary>
+            public double? EndTiming => Timing + Duration;
         }
 
         /// <summary>A hold note whose start is already judged and which must be held until its end.</summary>
         private struct ActiveHold
         {
-            public PaneType Pane;
-            public double EndTiming;
+            public PendingNote Note;
             public HitAccuracy StartAccuracy;
             public long StartScore;
         }
 
         // Notes that aren't judged yet, sorted by timing
         private readonly List<PendingNote> _pendingNotes;
+        private readonly List<PendingNote> _completedNotes = new();
+        private readonly List<PendingNote> _missedHolds = new();
 
         private readonly int[] _counts = new int[Enum.GetValues(typeof(HitAccuracy)).Length];
         private PaneType? _previousLeftStick;
@@ -49,6 +53,25 @@ namespace BidrumStar.Judgement
         private int _maxCombo;
         private long _score;
         private int _health = DefaultHealth;
+
+        /// <summary>The notes that aren't judged yet, sorted by timing.</summary>
+        internal IReadOnlyList<PendingNote> PendingNotes => _pendingNotes;
+
+        /// <summary>
+        /// The normal notes hit and the hold notes held until the end, in the last <see cref="Process"/> call.
+        /// </summary>
+        internal IReadOnlyList<PendingNote> CompletedNotes => _completedNotes;
+
+        /// <summary>
+        /// The hold notes released early or never hit, which became a miss in the last <see cref="Process"/> call.
+        /// </summary>
+        internal IReadOnlyList<PendingNote> MissedHolds => _missedHolds;
+
+        /// <summary>The note that the left stick is holding now, or null.</summary>
+        internal PendingNote? LeftHold => _leftHold?.Note;
+
+        /// <summary>The note that the right stick is holding now, or null.</summary>
+        internal PendingNote? RightHold => _rightHold?.Note;
 
         public TimingJudge(LevelData level)
         {
@@ -81,6 +104,8 @@ namespace BidrumStar.Judgement
             _previousLeftStick = leftStick;
             _previousRightStick = rightStick;
 
+            _completedNotes.Clear();
+            _missedHolds.Clear();
             HitAccuracy? worst = null;
 
             // Process the holds first, because a stick can release a hold and hit another note in the same tick
@@ -129,8 +154,7 @@ namespace BidrumStar.Judgement
                     {
                         var hold = new ActiveHold
                         {
-                            Pane = note.Pane,
-                            EndTiming = note.Timing + note.Duration.Value,
+                            Note = note,
                             StartAccuracy = accuracy,
                             StartScore = score,
                         };
@@ -143,6 +167,14 @@ namespace BidrumStar.Judgement
                             _rightHold = hold;
                         }
                     }
+                    else
+                    {
+                        _completedNotes.Add(note);
+                    }
+                }
+                else if (note.Duration.HasValue)
+                {
+                    _missedHolds.Add(note);
                 }
 
                 _pendingNotes.RemoveAt(index);
@@ -185,19 +217,21 @@ namespace BidrumStar.Judgement
                 return false;
             }
 
-            if (tick >= hold.EndTiming)
+            if (tick >= hold.Note.EndTiming)
             {
                 activeHold = null;
+                _completedNotes.Add(hold.Note);
                 return false;
             }
 
-            if (stick == hold.Pane)
+            if (stick == hold.Note.Pane)
             {
                 return false;
             }
 
             // Replace the start judgement, so that the note is counted only once
             activeHold = null;
+            _missedHolds.Add(hold.Note);
             _counts[(int)hold.StartAccuracy]--;
             _score -= hold.StartScore;
             ApplyAccuracy(HitAccuracy.Miss);
