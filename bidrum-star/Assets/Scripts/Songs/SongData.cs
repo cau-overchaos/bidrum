@@ -1,0 +1,97 @@
+using System;
+using System.Collections.Generic;
+using System.Runtime.Serialization;
+using Newtonsoft.Json;
+
+namespace BidrumStar.Songs
+{
+    [Serializable]
+    public class SongData
+    {
+        [JsonProperty("title", Required = Required.Always)]
+        public string Title;
+
+        [JsonProperty("artist", Required = Required.Always)]
+        public string Artist;
+
+        [JsonProperty("levels", Required = Required.Always)]
+        public List<LevelData> Levels = new();
+    }
+
+    [Serializable]
+    public class LevelData
+    {
+        [JsonProperty("artist", Required = Required.Always)]
+        public string Artist;
+
+        [JsonProperty("level", Required = Required.Always)]
+        public int Level;
+
+        [JsonProperty("bpm", Required = Required.Always)]
+        public double Bpm;
+
+        [JsonProperty("levelCategory", Required = Required.Always)]
+        public LevelCategory LevelCategory;
+
+        [JsonProperty("chunks", Required = Required.Always)]
+        public List<ChunkData> Chunks = new();
+    }
+
+    /// <summary>
+    /// <see cref="Type"/> tells which payload property is used.
+    /// To add a chunk type, add a <see cref="ChunkType"/> value and a nullable payload property here.
+    /// </summary>
+    [Serializable]
+    public class ChunkData
+    {
+        [JsonProperty("type", Required = Required.Always)]
+        public ChunkType Type;
+
+        /// <summary>Timing in milliseconds.</summary>
+        [JsonProperty("timing")]
+        public double? Timing;
+
+        [JsonProperty("note")]
+        public NoteData Note;
+    }
+
+    [Serializable]
+    public class NoteData
+    {
+        [JsonProperty("stickType", Required = Required.Always)]
+        public StickType StickType;
+
+        [JsonProperty("paneType", Required = Required.Always)]
+        public PaneType PaneType;
+
+        /// <summary>Hold duration in milliseconds. Null means a normal note, otherwise a hold note.</summary>
+        [JsonProperty("duration")]
+        public int? Duration;
+    }
+
+    public enum LevelCategory
+    {
+        [EnumMember(Value = "EASY")] Easy,
+        [EnumMember(Value = "NORMAL")] Normal,
+        [EnumMember(Value = "HARD")] Hard,
+        [EnumMember(Value = "VERY_HARD")] VeryHard,
+    }
+
+    public enum ChunkType
+    {
+        [EnumMember(Value = "note")] Note,
+    }
+
+    public enum StickType
+    {
+        LeftStick,
+        RightStick,
+    }
+
+    /// <summary>The side of the drum that a stick hits.</summary>
+    public enum PaneType
+    {
+        LeftPane,
+        RightPane,
+    }
+}
