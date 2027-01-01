@@ -10,11 +10,12 @@ namespace BidrumStar.Playing
     {
         [SerializeField] private PaneType paneType;
 
-        [Header("Background")]
-        [SerializeField] private CanvasGroup background;
-        [SerializeField, Range(0, 1)] private float idleAlpha = 0.4f;
-        [SerializeField, Range(0, 1)] private float pressedAlpha = 0.8f;
-        [SerializeField, Range(0, 1)] private float blinkAlpha = 0.2f;
+        [Header("Flash (covers the background)")]
+        [SerializeField] private Image flash;
+        [SerializeField, Range(0, 1)] private float pressedAlpha = 0.2f;
+        [SerializeField, Range(0, 1)] private float blinkAlpha = 0.03f;
+        [Tooltip("Time to fade out after the pane is released, in seconds")]
+        [SerializeField] private float fadeOutDuration = 0.3f;
 
         [Header("Lines")]
         [Tooltip("The narrow line, for the stick of the other side")]
@@ -38,6 +39,7 @@ namespace BidrumStar.Playing
         [SerializeField] private Color oddBeatColor = new(1, 1, 1, 0.12f);
 
         private ViewPool<Image> _beatGuidelinePool;
+        private float _lastPressedTime = float.NegativeInfinity;
 
         // Notes come from the outside of the screen toward the center
         private float Direction => paneType == PaneType.LeftPane ? -1 : 1;
@@ -50,10 +52,18 @@ namespace BidrumStar.Playing
         }
 
         /// <param name="isPressed">Whether any stick is touching this pane.</param>
-        /// <param name="blink">The strength of the background blinking, from 0 to 1.</param>
-        public void RenderBackground(bool isPressed, float blink)
+        /// <param name="blink">The strength of the blinking, from 0 to 1.</param>
+        public void RenderFlash(bool isPressed, float blink)
         {
-            background.alpha = (isPressed ? pressedAlpha : idleAlpha) + blinkAlpha * blink;
+            if (isPressed)
+            {
+                _lastPressedTime = Time.time;
+            }
+
+            var fadeOut = Easing.QuadOut(Mathf.Clamp01((Time.time - _lastPressedTime) / fadeOutDuration));
+            var color = flash.color;
+            color.a = pressedAlpha * (1 - fadeOut) + blinkAlpha * blink;
+            flash.color = color;
         }
 
         public void RenderNotes(IReadOnlyList<DisplayedNote> notes)

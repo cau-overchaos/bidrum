@@ -106,8 +106,8 @@ namespace BidrumStar.Playing
         private void RenderInputEffect()
         {
             var blink = Easing.QuadOut(Mathf.Clamp01(1 - Time.time % BlinkInterval / BlinkDuration));
-            leftPane.RenderBackground(IsPressed(PaneType.LeftPane), blink);
-            rightPane.RenderBackground(IsPressed(PaneType.RightPane), blink);
+            leftPane.RenderFlash(IsPressed(PaneType.LeftPane), blink);
+            rightPane.RenderFlash(IsPressed(PaneType.RightPane), blink);
 
             var pulseProgress = Mathf.Clamp01((Time.time - _lastHitTime) / JangguPulseDuration);
             janggu.localScale = Vector3.one * Mathf.Lerp(jangguPulseScale, 1, Easing.BounceInOut(pulseProgress));
