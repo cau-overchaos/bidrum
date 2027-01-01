@@ -21,6 +21,7 @@ namespace BidrumStar.Playing
 
         private readonly Dictionary<int, ChartData> _charts = new();
         private readonly string _backgroundVideoUrl;
+        private readonly string _coverImageUrl;
         private readonly SongMusic _music; // Null if there's no music
         private readonly KeyboardStickReader _stickReader;
 
@@ -49,6 +50,7 @@ namespace BidrumStar.Playing
             }
 
             _backgroundVideoUrl = song.BackgroundVideoUrl;
+            _coverImageUrl = song.CoverImageUrl;
             _music = song.MusicUrl != null ? new SongMusic(song.MusicUrl) : null;
             _stickReader = new KeyboardStickReader();
         }
@@ -80,7 +82,7 @@ namespace BidrumStar.Playing
             _stickReader.Read(0); // Drop the keys pressed before the start
 
             // A presenter plays its chart only once
-            _presenter = new SongPlayerDataPresenter(chart, _backgroundVideoUrl);
+            _presenter = new SongPlayerDataPresenter(chart, _backgroundVideoUrl, _coverImageUrl);
             _presenter.Process(null, null, -leadIn * 1000); // To display the chart from this frame
             ChartPlayerController.SetDataPresenter(_presenter);
         }

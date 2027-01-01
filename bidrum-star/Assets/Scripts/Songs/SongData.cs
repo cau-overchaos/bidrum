@@ -17,6 +17,16 @@ namespace BidrumStar.Songs
         public string Artist;
 
         /// <summary>
+        /// The path of the cover image, or null if there's none.
+        /// It's either an absolute path or a path relative to the StreamingAssets folder.
+        /// </summary>
+        [JsonProperty("coverImage")]
+        public string CoverImage;
+
+        [JsonIgnore]
+        public string CoverImageUrl => GetUrl(CoverImage);
+
+        /// <summary>
         /// The path of the music (ogg, mp3 or wav), or null if there's none.
         /// It's either an absolute path or a path relative to the StreamingAssets folder.
         /// </summary>

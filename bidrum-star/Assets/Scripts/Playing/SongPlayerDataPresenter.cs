@@ -59,16 +59,21 @@ namespace BidrumStar.Playing
         public int Health { get; private set; }
         public int MaxHealth => TimingJudge.DefaultHealth;
         public DisplayedBackgroundVideo? BackgroundVideo { get; private set; }
+        public string CoverImageUrl { get; }
 
         /// <param name="chart">The chart to play.</param>
         /// <param name="backgroundVideoUrl">
         /// The video which starts with the song, or null if there's none. See <see cref="SongData.BackgroundVideoUrl"/>.
         /// </param>
-        public SongPlayerDataPresenter(ChartData chart, string backgroundVideoUrl = null)
+        /// <param name="coverImageUrl">
+        /// The image to display if there's no video, or null if there's none. See <see cref="SongData.CoverImageUrl"/>.
+        /// </param>
+        public SongPlayerDataPresenter(ChartData chart, string backgroundVideoUrl = null, string coverImageUrl = null)
         {
             _judge = new TimingJudge(chart);
             _bpm = chart.Bpm;
             _backgroundVideoUrl = backgroundVideoUrl;
+            CoverImageUrl = coverImageUrl;
             UpdateBackgroundVideo(double.NegativeInfinity); // To load it
             Health = MaxHealth;
         }

@@ -54,6 +54,9 @@ namespace BidrumStar.Playing
             };
         }
 
+        /// <summary>Whether the current video can't be played.</summary>
+        public bool HasFailed => _hasFailed;
+
         /// <summary>Whether the video can start without a delay. It's also true if the video can't be played.</summary>
         public bool IsLoaded(DisplayedBackgroundVideo video)
         {

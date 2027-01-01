@@ -22,6 +22,8 @@ namespace BidrumStar.Playing
         [SerializeField] private ChartPlayerPane leftPane;
         [SerializeField] private ChartPlayerPane rightPane;
         [SerializeField] private ChartPlayerBackgroundVideo backgroundVideo;
+        [Tooltip("Displayed if there's no background video")]
+        [SerializeField] private ChartPlayerCoverImage coverImage;
 
         [Header("Janggu")]
         [SerializeField] private RectTransform janggu;
@@ -83,13 +85,22 @@ namespace BidrumStar.Playing
 
         private void LateUpdate()
         {
-            backgroundVideo.Render(ChartPlayerController.BackgroundVideo);
+            RenderBackground();
             RenderInputEffect();
             RenderPane(leftPane);
             RenderPane(rightPane);
             RenderAccuracy(ChartPlayerController.Accuracy);
             RenderCombo(ChartPlayerController.Combo);
             RenderHealth();
+        }
+
+        private void RenderBackground()
+        {
+            var video = ChartPlayerController.BackgroundVideo;
+            backgroundVideo.Render(video);
+
+            var hasVideo = video.HasValue && !backgroundVideo.HasFailed;
+            coverImage.Render(hasVideo ? null : ChartPlayerController.CoverImageUrl);
         }
 
         private void RenderInputEffect()

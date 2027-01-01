@@ -27,5 +27,11 @@ namespace BidrumStar.Playing
 
         /// <summary>Null if there's no background video.</summary>
         DisplayedBackgroundVideo? BackgroundVideo { get; }
+
+        /// <summary>
+        /// The file path or URL of the image to display if there's no background video or it can't be played.
+        /// Null if there's none.
+        /// </summary>
+        string CoverImageUrl { get; }
     }
 }

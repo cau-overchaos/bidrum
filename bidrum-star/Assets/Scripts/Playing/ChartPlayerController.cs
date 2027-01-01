@@ -32,6 +32,8 @@ namespace BidrumStar.Playing
         public static int MaxHealth => _dataPresenter?.MaxHealth ?? 0;
         public static DisplayedBackgroundVideo? BackgroundVideo => _dataPresenter?.BackgroundVideo;
 
+        public static string CoverImageUrl => _dataPresenter?.CoverImageUrl;
+
         /// <summary>See <see cref="ChartPlayer.IsVideoLoaded"/>. It's true if there's no chart player.</summary>
         public static bool IsVideoLoaded => _chartPlayer == null || _chartPlayer.IsVideoLoaded;
 
