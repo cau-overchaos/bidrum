@@ -21,20 +21,20 @@ namespace BidrumStar.Selection
 
         public void Render(ChartData chart, bool isSelected)
         {
-            var (text, color) = chart.LevelCategory switch
+            var (textKey, color) = chart.LevelCategory switch
             {
-                LevelCategory.Easy => ("EASY", easyColor),
-                LevelCategory.Normal => ("NORMAL", normalColor),
-                LevelCategory.Hard => ("HARD", hardColor),
-                LevelCategory.VeryHard => ("VERY HARD", veryHardColor),
+                LevelCategory.Easy => ("level.easy", easyColor),
+                LevelCategory.Normal => ("level.normal", normalColor),
+                LevelCategory.Hard => ("level.hard", hardColor),
+                LevelCategory.VeryHard => ("level.very-hard", veryHardColor),
                 _ => throw new ArgumentOutOfRangeException(nameof(chart)),
             };
-            Render($"{text}  {chart.Level}", color, isSelected);
+            Render($"{Texts.Get(textKey)}  {chart.Level}", color, isSelected);
         }
 
         public void RenderBack(bool isSelected)
         {
-            Render("BACK", backColor, isSelected);
+            Render(Texts.Get("level.back"), backColor, isSelected);
         }
 
         private void Render(string text, Color color, bool isSelected)

@@ -73,7 +73,7 @@ namespace BidrumStar.Selection
         {
             _stickReader = new KeyboardStickReader();
             _songs = SongDataLoader.LoadAll();
-            stage.text = $"STAGE {GameContext.CurrentStage} / {GameContext.StageMax}";
+            stage.text = Texts.Get("stage", GameContext.CurrentStage, GameContext.StageMax);
             _backBadge = Instantiate(levelBadgePrefab, levelList);
             _backBadge.gameObject.SetActive(false);
 
@@ -90,7 +90,7 @@ namespace BidrumStar.Selection
 
             var isEmpty = _songs.Count == 0;
             emptyMessage.gameObject.SetActive(isEmpty);
-            emptyMessage.text = $"There are no songs in\n{SongDataLoader.SongsDirectory}";
+            emptyMessage.text = Texts.Get("selection.no-songs", SongDataLoader.SongsDirectory);
             songCounter.gameObject.SetActive(!isEmpty);
             if (!isEmpty)
             {
@@ -206,7 +206,7 @@ namespace BidrumStar.Selection
         {
             _isSelectingChart = isSelectingChart;
             _chartIndex = 0;
-            header.text = isSelectingChart ? "SELECT DIFFICULTY" : "SELECT SONG";
+            header.text = Texts.Get(isSelectingChart ? "selection.select-difficulty" : "selection.select-song");
             _backBadge.gameObject.SetActive(isSelectingChart);
             RenderLevels();
         }

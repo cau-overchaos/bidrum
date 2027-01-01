@@ -78,7 +78,7 @@ namespace BidrumStar.Tutorial
         {
             _stepIndex = index;
             _stepStartTime = Time.realtimeSinceStartupAsDouble;
-            message.text = Step.Message;
+            message.text = Texts.Get(Step.MessageKey);
 
             // A presenter plays its chart only once
             _presenter = new SongPlayerDataPresenter(Step.Chart);

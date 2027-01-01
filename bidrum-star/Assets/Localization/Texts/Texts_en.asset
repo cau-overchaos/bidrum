@@ -1,0 +1,332 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19402, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: Texts_en
+  m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.ResourceTable
+  m_LocaleCode: en
+  m_SharedData: {fileID: 11400000, guid: dd9cea8c69e6a132c84702fcae12b8e7, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_Entries:
+  - rid: 3086550178125840481
+  - rid: 3086550178125840482
+  - rid: 3086550178125840483
+  - rid: 3086550178125840484
+  - rid: 3086550178125840485
+  - rid: 3086550178125840486
+  - rid: 3086550178125840487
+  - rid: 3086550178125840488
+  - rid: 3086550178125840489
+  - rid: 3086550178125840490
+  - rid: 3086550178125840491
+  - rid: 3086550178125840492
+  - rid: 3086550178125840493
+  - rid: 3086550178125840494
+  - rid: 3086550178125840495
+  - rid: 3086550178125840496
+  - rid: 3086550178125840497
+  - rid: 3086550178125840498
+  - rid: 3086550178125840499
+  - rid: 3086550178125840500
+  - rid: 3086550178125840501
+  - rid: 3086550178125840502
+  - rid: 3086550178125840503
+  - rid: 3086550178125840504
+  - rid: 3086550178125840505
+  - rid: 3086550178125840506
+  - rid: 3086550178125840507
+  - rid: 3086550178125840508
+  - rid: 3086550178125840509
+  - rid: 3086550178125840510
+  - rid: 3086550178125840511
+  - rid: 3086550178125840512
+  - rid: 3086550178125840513
+  - rid: 3086550178125840514
+  - rid: 3086550178125840515
+  references:
+    version: 2
+    RefIds:
+    - rid: 3086550178125840481
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3932033024
+        m_Metadata:
+          m_Items: []
+        m_Value: Hit Drum!
+    - rid: 3086550178125840482
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3961393152
+        m_Metadata:
+          m_Items: []
+        m_Value: STAGE {0} / {1}
+    - rid: 3086550178125840483
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3961393153
+        m_Metadata:
+          m_Items: []
+        m_Value: SELECT SONG
+    - rid: 3086550178125840484
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3961393154
+        m_Metadata:
+          m_Items: []
+        m_Value: SELECT DIFFICULTY
+    - rid: 3086550178125840485
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587456
+        m_Metadata:
+          m_Items: []
+        m_Value: Left
+    - rid: 3086550178125840486
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587457
+        m_Metadata:
+          m_Items: []
+        m_Value: Right
+    - rid: 3086550178125840487
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587458
+        m_Metadata:
+          m_Items: []
+        m_Value: Confirm
+    - rid: 3086550178125840488
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587459
+        m_Metadata:
+          m_Items: []
+        m_Value: 'There are no songs in
+
+          {0}'
+    - rid: 3086550178125840489
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587460
+        m_Metadata:
+          m_Items: []
+        m_Value: EASY
+    - rid: 3086550178125840490
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587461
+        m_Metadata:
+          m_Items: []
+        m_Value: NORMAL
+    - rid: 3086550178125840491
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587462
+        m_Metadata:
+          m_Items: []
+        m_Value: HARD
+    - rid: 3086550178125840492
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587463
+        m_Metadata:
+          m_Items: []
+        m_Value: VERY HARD
+    - rid: 3086550178125840493
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587464
+        m_Metadata:
+          m_Items: []
+        m_Value: BACK
+    - rid: 3086550178125840494
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587465
+        m_Metadata:
+          m_Items: []
+        m_Value: 'COMBO: {0}'
+    - rid: 3086550178125840495
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587466
+        m_Metadata:
+          m_Items: []
+        m_Value: RESULT
+    - rid: 3086550178125840496
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587467
+        m_Metadata:
+          m_Items: []
+        m_Value: SCORE
+    - rid: 3086550178125840497
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587468
+        m_Metadata:
+          m_Items: []
+        m_Value: HEALTH
+    - rid: 3086550178125840498
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587469
+        m_Metadata:
+          m_Items: []
+        m_Value: MAX COMBO
+    - rid: 3086550178125840499
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587470
+        m_Metadata:
+          m_Items: []
+        m_Value: GAME OVER
+    - rid: 3086550178125840500
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587471
+        m_Metadata:
+          m_Items: []
+        m_Value: Thank you for playing!
+    - rid: 3086550178125840501
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587472
+        m_Metadata:
+          m_Items: []
+        m_Value: Hold both sides for 3 seconds to skip
+    - rid: 3086550178125840502
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587473
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Welcome to Bidrum!
+
+          Let''s learn how to play the janggu.'
+    - rid: 3086550178125840503
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587474
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Hold the gungchae (round tip) in your left hand,
+
+          and the yeolchae (thin stick) in your right hand.'
+    - rid: 3086550178125840504
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587475
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Notes come from both sides.
+
+          Hit the drum when they reach the line next to the janggu.'
+    - rid: 3086550178125840505
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587476
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Orange note on the left:
+
+          hit the left side with your left stick.'
+    - rid: 3086550178125840506
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587477
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Your turn!
+
+          Left stick, left side'
+    - rid: 3086550178125840507
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587478
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Orange note on the right:
+
+          hit the right side with your right stick.'
+    - rid: 3086550178125840508
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587479
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Your turn!
+
+          Right stick, right side'
+    - rid: 3086550178125840509
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587480
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Blue note on the right:
+
+          cross over and hit it with your left stick.'
+    - rid: 3086550178125840510
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587481
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Your turn!
+
+          Left stick, right side'
+    - rid: 3086550178125840511
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587482
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Blue note on the left:
+
+          cross over and hit it with your right stick.'
+    - rid: 3086550178125840512
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587483
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Your turn!
+
+          Right stick, left side'
+    - rid: 3086550178125840513
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587484
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Long note:
+
+          keep the stick on the drum until the note ends.'
+    - rid: 3086550178125840514
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587485
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Your turn!
+
+          Hit and hold with your left stick'
+    - rid: 3086550178125840515
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3965587486
+        m_Metadata:
+          m_Items: []
+        m_Value: 'That''s all!
+
+          Now, let''s play!'

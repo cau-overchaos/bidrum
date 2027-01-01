@@ -1,0 +1,203 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19403, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: Texts Shared Data
+  m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.SharedTableData
+  m_TableCollectionName: Texts
+  m_TableCollectionNameGuid: 3d38b58c7d545fce4bc0d354e6091ff7
+  m_KeyGenerator:
+    rid: 3086550178125840475
+  m_Entries:
+  - m_Id: 3932033024
+    m_Key: prompt.hit-drum
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3961393152
+    m_Key: stage
+    m_Flags: 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3961393153
+    m_Key: selection.select-song
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3961393154
+    m_Key: selection.select-difficulty
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587456
+    m_Key: selection.left
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587457
+    m_Key: selection.right
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587458
+    m_Key: selection.confirm
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587459
+    m_Key: selection.no-songs
+    m_Flags: 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587460
+    m_Key: level.easy
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587461
+    m_Key: level.normal
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587462
+    m_Key: level.hard
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587463
+    m_Key: level.very-hard
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587464
+    m_Key: level.back
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587465
+    m_Key: player.combo
+    m_Flags: 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587466
+    m_Key: result.header
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587467
+    m_Key: result.score
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587468
+    m_Key: result.health
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587469
+    m_Key: result.max-combo
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587470
+    m_Key: game-over.header
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587471
+    m_Key: game-over.message
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587472
+    m_Key: tutorial.skip
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587473
+    m_Key: tutorial.welcome
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587474
+    m_Key: tutorial.sticks
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587475
+    m_Key: tutorial.timing
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587476
+    m_Key: tutorial.left-stick-left-pane.demo
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587477
+    m_Key: tutorial.left-stick-left-pane.practice
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587478
+    m_Key: tutorial.right-stick-right-pane.demo
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587479
+    m_Key: tutorial.right-stick-right-pane.practice
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587480
+    m_Key: tutorial.left-stick-right-pane.demo
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587481
+    m_Key: tutorial.left-stick-right-pane.practice
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587482
+    m_Key: tutorial.right-stick-left-pane.demo
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587483
+    m_Key: tutorial.right-stick-left-pane.practice
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587484
+    m_Key: tutorial.hold.demo
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587485
+    m_Key: tutorial.hold.practice
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3965587486
+    m_Key: tutorial.ending
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 3086550178125840475
+      type: {class: DistributedUIDGenerator, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_CustomEpoch: 1798819829529

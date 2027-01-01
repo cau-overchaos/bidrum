@@ -18,7 +18,8 @@ namespace BidrumStar.Tutorial
         private const double DemoEndDelay = 1000;
         private const double PracticeEndDelay = 1500; // A note is judged as a miss 600 ms after its timing
 
-        public string Message { get; private set; }
+        /// <summary>The key of the message, for <see cref="Texts.Get"/>.</summary>
+        public string MessageKey { get; private set; }
 
         /// <summary>The notes to display. It has no notes if there's only a message.</summary>
         public ChartData Chart { get; private set; }
@@ -41,57 +42,51 @@ namespace BidrumStar.Tutorial
 
             return new List<TutorialStep>
             {
-                CreateMessage("Welcome to Bidrum!\nLet's learn how to play the janggu.", 4000),
-                CreateMessage("Hold the gungchae (round tip) in your left hand,\n" +
-                              "and the yeolchae (thin stick) in your right hand.", 5000),
-                CreateMessage("Notes come from both sides.\n" +
-                              "Hit the drum when they reach the line next to the janggu.", 5000),
+                CreateMessage("tutorial.welcome", 4000),
+                CreateMessage("tutorial.sticks", 5000),
+                CreateMessage("tutorial.timing", 5000),
 
-                CreateDemo("Orange note on the left:\nhit the left side with your left stick.",
-                    leftStick, leftPane),
-                CreatePractice("Your turn!\nLeft stick, left side", leftStick, leftPane),
+                CreateDemo("tutorial.left-stick-left-pane.demo", leftStick, leftPane),
+                CreatePractice("tutorial.left-stick-left-pane.practice", leftStick, leftPane),
 
-                CreateDemo("Orange note on the right:\nhit the right side with your right stick.",
-                    rightStick, rightPane),
-                CreatePractice("Your turn!\nRight stick, right side", rightStick, rightPane),
+                CreateDemo("tutorial.right-stick-right-pane.demo", rightStick, rightPane),
+                CreatePractice("tutorial.right-stick-right-pane.practice", rightStick, rightPane),
 
-                CreateDemo("Blue note on the right:\ncross over and hit it with your left stick.",
-                    leftStick, rightPane),
-                CreatePractice("Your turn!\nLeft stick, right side", leftStick, rightPane),
+                CreateDemo("tutorial.left-stick-right-pane.demo", leftStick, rightPane),
+                CreatePractice("tutorial.left-stick-right-pane.practice", leftStick, rightPane),
 
-                CreateDemo("Blue note on the left:\ncross over and hit it with your right stick.",
-                    rightStick, leftPane),
-                CreatePractice("Your turn!\nRight stick, left side", rightStick, leftPane),
+                CreateDemo("tutorial.right-stick-left-pane.demo", rightStick, leftPane),
+                CreatePractice("tutorial.right-stick-left-pane.practice", rightStick, leftPane),
 
-                CreateDemo("Long note:\nkeep the stick on the drum until the note ends.",
-                    leftStick, leftPane, isHold: true),
-                CreatePractice("Your turn!\nHit and hold with your left stick", leftStick, leftPane, isHold: true),
+                CreateDemo("tutorial.hold.demo", leftStick, leftPane, isHold: true),
+                CreatePractice("tutorial.hold.practice", leftStick, leftPane, isHold: true),
 
-                CreateMessage("That's all!\nNow, let's play!", 3000),
+                CreateMessage("tutorial.ending", 3000),
             };
         }
 
-        private static TutorialStep CreateMessage(string message, double duration)
+        private static TutorialStep CreateMessage(string messageKey, double duration)
         {
             return new TutorialStep
             {
-                Message = message,
+                MessageKey = messageKey,
                 Chart = new ChartData { Bpm = Bpm },
                 Duration = duration,
             };
         }
 
-        private static TutorialStep CreateDemo(string message, StickType stick, PaneType pane, bool isHold = false)
+        private static TutorialStep CreateDemo(string messageKey, StickType stick, PaneType pane, bool isHold = false)
         {
-            return CreateNotes(message, stick, pane, isHold, isHold ? 1 : 3, DemoEndDelay, isDemo: true);
+            return CreateNotes(messageKey, stick, pane, isHold, isHold ? 1 : 3, DemoEndDelay, isDemo: true);
         }
 
-        private static TutorialStep CreatePractice(string message, StickType stick, PaneType pane, bool isHold = false)
+        private static TutorialStep CreatePractice(string messageKey, StickType stick, PaneType pane,
+            bool isHold = false)
         {
-            return CreateNotes(message, stick, pane, isHold, isHold ? 2 : 3, PracticeEndDelay, isDemo: false);
+            return CreateNotes(messageKey, stick, pane, isHold, isHold ? 2 : 3, PracticeEndDelay, isDemo: false);
         }
 
-        private static TutorialStep CreateNotes(string message, StickType stick, PaneType pane, bool isHold,
+        private static TutorialStep CreateNotes(string messageKey, StickType stick, PaneType pane, bool isHold,
             int noteCount, double endDelay, bool isDemo)
         {
             var chart = new ChartData { Bpm = Bpm };
@@ -114,7 +109,7 @@ namespace BidrumStar.Tutorial
             var lastNoteEnd = FirstNoteTiming + (noteCount - 1) * interval + (isHold ? HoldDuration : 0);
             return new TutorialStep
             {
-                Message = message,
+                MessageKey = messageKey,
                 Chart = chart,
                 Duration = lastNoteEnd + endDelay,
                 IsDemo = isDemo,

@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19400, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: LocalizationSettings
+  m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.LocalizationSettings
+  m_AvailableLocales:
+  - rid: 3086550178125840476
+  - rid: 3086550178125840477
+  m_ProjectLocaleCode: en
+  m_ResourceDatabase:
+    rid: 3086550178125840472
+  m_StartupSelectors:
+  - rid: 3086550178125840478
+  - rid: 3086550178125840479
+  m_PreferredLoading: 1
+  m_SmartStringsSettings: {fileID: 0}
+  m_PreloadBehavior: 1
+  m_PreloadTables: []
+  m_DeferInitialization: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3086550178125840472
+      type: {class: ResourceDatabase, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_AssetProvider:
+          m_Providers:
+          - rid: 3086550178125840480
+          m_Selected:
+            rid: -2
+    - rid: 3086550178125840476
+      type: {class: Locale, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_Code: en
+        m_LocaleName: English
+        m_FallbackCode: 
+        m_Enabled: 1
+    - rid: 3086550178125840477
+      type: {class: Locale, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_Code: ko
+        m_LocaleName: Korean
+        m_FallbackCode: 
+        m_Enabled: 1
+    - rid: 3086550178125840478
+      type: {class: CommandLineLocaleSelector, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_CommandLineArgument: -language=
+    - rid: 3086550178125840479
+      type: {class: SystemLocaleSelector, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data: 
+    - rid: 3086550178125840480
+      type: {class: ReferencedAssetProvider, ns: Unity.Localization.Providers, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_ByAddress:
+        - key: 3d38b58c7d545fce4bc0d354e6091ff7_en
+          value: {fileID: 11400000, guid: 305caa49a9f6d6f90b79fae53252e160, type: 2}
+        - key: 3d38b58c7d545fce4bc0d354e6091ff7_ko
+          value: {fileID: 11400000, guid: 7e1b2dec1f3756ece816f1ac41f77b09, type: 2}
+        - key: Texts_en
+          value: {fileID: 11400000, guid: 305caa49a9f6d6f90b79fae53252e160, type: 2}
+        - key: Texts_ko
+          value: {fileID: 11400000, guid: 7e1b2dec1f3756ece816f1ac41f77b09, type: 2}
+        m_OwnedAddresses:
+        - 3d38b58c7d545fce4bc0d354e6091ff7_en
+        - 3d38b58c7d545fce4bc0d354e6091ff7_ko
+        - Texts_en
+        - Texts_ko

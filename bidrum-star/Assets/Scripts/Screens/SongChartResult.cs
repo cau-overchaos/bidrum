@@ -43,7 +43,7 @@ namespace BidrumStar.Screens
             }
 
             // The stage is already finished, so it isn't GameContext.CurrentStage
-            stage.text = $"STAGE {GameContext.StageMax - GameContext.StagesLeft} / {GameContext.StageMax}";
+            stage.text = Texts.Get("stage", GameContext.StageMax - GameContext.StagesLeft, GameContext.StageMax);
             songCard.SetSong(played.Song);
             _songCardPosition = songCard.transform.localPosition;
             _songCardScale = songCard.transform.localScale.x;

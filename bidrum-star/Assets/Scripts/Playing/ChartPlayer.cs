@@ -143,7 +143,7 @@ namespace BidrumStar.Playing
                 if (_renderedCombo != combo.Value.Combo)
                 {
                     _renderedCombo = combo.Value.Combo;
-                    comboText.SetText("COMBO: {0}", combo.Value.Combo);
+                    comboText.text = Texts.Get("player.combo", combo.Value.Combo);
                 }
 
                 RenderPopup(comboText, comboStartY, comboEndY, combo.Value.DisplayProgress);
