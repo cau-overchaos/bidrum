@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
+using UnityEngine;
 
 namespace BidrumStar.Songs
 {
@@ -13,6 +15,18 @@ namespace BidrumStar.Songs
 
         [JsonProperty("artist", Required = Required.Always)]
         public string Artist;
+
+        /// <summary>
+        /// The path of the background video, or null if there's none.
+        /// It's either an absolute path or a path relative to the StreamingAssets folder.
+        /// </summary>
+        [JsonProperty("backgroundVideo")]
+        public string BackgroundVideo;
+
+        [JsonIgnore]
+        public string BackgroundVideoUrl => string.IsNullOrEmpty(BackgroundVideo)
+            ? null
+            : Path.Combine(Application.streamingAssetsPath, BackgroundVideo); // An absolute path is kept as it is
 
         [JsonProperty("levels", Required = Required.Always)]
         public List<LevelData> Levels = new();

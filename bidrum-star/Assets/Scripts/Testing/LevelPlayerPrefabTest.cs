@@ -20,16 +20,19 @@ namespace BidrumStar.Testing
 
         private KeyboardStickReader _stickReader;
         private SongPlayerDataPresenter _presenter;
+        private SongData _song;
         private LevelData _level;
         private double _endTick;
         private double _startTime;
+        private bool _isLoading;
 
         // The same clock as the key presses, so that they're judged accurately
         private double Tick => (Time.realtimeSinceStartupAsDouble - _startTime) * 1000;
 
         private void Start()
         {
-            _level = SongJsonParser.Parse(songJson.text).Levels[0];
+            _song = SongJsonParser.Parse(songJson.text);
+            _level = _song.Levels[0];
             _endTick = _level.Chunks.Max(chunk => (chunk.Timing ?? 0) + (chunk.Note?.Duration ?? 0)) + EndDelay;
             _stickReader = new KeyboardStickReader();
             Restart();
@@ -40,6 +43,13 @@ namespace BidrumStar.Testing
             if (Tick >= _endTick)
             {
                 Restart();
+            }
+
+            if (_isLoading)
+            {
+                // Don't let the time go until the video is loaded
+                _startTime = Time.realtimeSinceStartupAsDouble + leadIn;
+                _isLoading = !levelPlayer.IsVideoLoaded;
             }
 
             var tick = Tick;
@@ -57,9 +67,10 @@ namespace BidrumStar.Testing
         private void Restart()
         {
             // A presenter plays its level only once
-            _presenter = new SongPlayerDataPresenter(_level);
+            _presenter = new SongPlayerDataPresenter(_level, _song.BackgroundVideoUrl);
             _startTime = Time.realtimeSinceStartupAsDouble + leadIn;
             LevelPlayerController.SetDataPresenter(_presenter);
+            _isLoading = true;
         }
     }
 }

@@ -24,5 +24,8 @@ namespace BidrumStar.Playing
 
         int Health { get; }
         int MaxHealth { get; }
+
+        /// <summary>Null if there's no background video.</summary>
+        DisplayedBackgroundVideo? BackgroundVideo { get; }
     }
 }

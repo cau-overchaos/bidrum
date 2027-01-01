@@ -1,6 +1,7 @@
 {
   "title": "Every note case",
   "artist": "Test",
+  "backgroundVideo": "Songs/EveryNoteCase/video.webm",
   "levels": [
     {
       "artist": "Test",

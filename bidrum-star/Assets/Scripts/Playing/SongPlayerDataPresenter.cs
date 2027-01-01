@@ -43,6 +43,7 @@ namespace BidrumStar.Playing
 
         private readonly TimingJudge _judge;
         private readonly double _bpm;
+        private readonly string _backgroundVideoUrl;
         private TimingJudge.PendingNote? _leftHold;
         private TimingJudge.PendingNote? _rightHold;
         private HitAccuracy? _lastAccuracy;
@@ -55,11 +56,18 @@ namespace BidrumStar.Playing
         public DisplayedCombo? Combo { get; private set; }
         public int Health { get; private set; }
         public int MaxHealth => TimingJudge.DefaultHealth;
+        public DisplayedBackgroundVideo? BackgroundVideo { get; private set; }
 
-        public SongPlayerDataPresenter(LevelData level)
+        /// <param name="level">The level to play.</param>
+        /// <param name="backgroundVideoUrl">
+        /// The video which starts with the song, or null if there's none. See <see cref="SongData.BackgroundVideoUrl"/>.
+        /// </param>
+        public SongPlayerDataPresenter(LevelData level, string backgroundVideoUrl = null)
         {
             _judge = new TimingJudge(level);
             _bpm = level.Bpm;
+            _backgroundVideoUrl = backgroundVideoUrl;
+            UpdateBackgroundVideo(double.NegativeInfinity); // To load it
             Health = MaxHealth;
         }
 
@@ -77,6 +85,7 @@ namespace BidrumStar.Playing
             UpdateNotes(tick);
             UpdateHitNotes(tick);
             UpdateBeatGuidelines(tick);
+            UpdateBackgroundVideo(tick);
             return result;
         }
 
@@ -210,6 +219,13 @@ namespace BidrumStar.Playing
 
                 _beatGuidelines.Add(new DisplayedBeatGuideline((float)position, beat % 2 == 0));
             }
+        }
+
+        private void UpdateBackgroundVideo(double tick)
+        {
+            BackgroundVideo = _backgroundVideoUrl != null
+                ? new DisplayedBackgroundVideo(_backgroundVideoUrl, tick / 1000)
+                : null;
         }
 
         private double GetPosition(double timing, double tick)

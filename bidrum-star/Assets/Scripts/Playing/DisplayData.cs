@@ -82,4 +82,20 @@ namespace BidrumStar.Playing
             IsEvenBeat = isEvenBeat;
         }
     }
+
+    /// <summary>A background video (BGA) and its current position.</summary>
+    public readonly struct DisplayedBackgroundVideo
+    {
+        /// <summary>The file path or URL.</summary>
+        public string Url { get; }
+
+        /// <summary>The position in seconds. If it's negative, the video is loaded but not displayed yet.</summary>
+        public double Time { get; }
+
+        public DisplayedBackgroundVideo(string url, double time)
+        {
+            Url = url;
+            Time = time;
+        }
+    }
 }

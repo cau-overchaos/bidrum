@@ -27,6 +27,7 @@ namespace BidrumStar.Playing
         public static DisplayedCombo? Combo => _dataPresenter?.Combo;
         public static int Health => _dataPresenter?.Health ?? 0;
         public static int MaxHealth => _dataPresenter?.MaxHealth ?? 0;
+        public static DisplayedBackgroundVideo? BackgroundVideo => _dataPresenter?.BackgroundVideo;
 
         /// <param name="dataPresenter">The presenter to use from now on, or null to display nothing.</param>
         public static void SetDataPresenter(ILevelPlayerDataPresenter dataPresenter)

@@ -21,6 +21,7 @@ namespace BidrumStar.Playing
 
         [SerializeField] private LevelPlayerPane leftPane;
         [SerializeField] private LevelPlayerPane rightPane;
+        [SerializeField] private LevelPlayerBackgroundVideo backgroundVideo;
 
         [Header("Janggu")]
         [SerializeField] private RectTransform janggu;
@@ -51,6 +52,13 @@ namespace BidrumStar.Playing
         private float _lastHitTime = float.NegativeInfinity;
         private int? _renderedCombo;
 
+        /// <summary>
+        /// Whether the background video is ready to start, or there's none.
+        /// Wait for it before starting the song, while the time of the presenter is negative.
+        /// </summary>
+        public bool IsVideoLoaded => LevelPlayerController.BackgroundVideo is not { } video ||
+            backgroundVideo.IsLoaded(video);
+
         /// <summary>Updates the input effect. Pass null for a stick which touches nothing.</summary>
         public void SetStickInput(StickInput? leftStick, StickInput? rightStick)
         {
@@ -65,6 +73,7 @@ namespace BidrumStar.Playing
 
         private void LateUpdate()
         {
+            backgroundVideo.Render(LevelPlayerController.BackgroundVideo);
             RenderInputEffect();
             RenderPane(leftPane);
             RenderPane(rightPane);
