@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using BidrumStar.Inputs;
 using BidrumStar.Songs;
 
 namespace BidrumStar.Judgement
@@ -45,8 +46,6 @@ namespace BidrumStar.Judgement
         private readonly List<PendingNote> _missedHolds = new();
 
         private readonly int[] _counts = new int[Enum.GetValues(typeof(HitAccuracy)).Length];
-        private PaneType? _previousLeftStick;
-        private PaneType? _previousRightStick;
         private ActiveHold? _leftHold;
         private ActiveHold? _rightHold;
         private int _combo;
@@ -90,19 +89,18 @@ namespace BidrumStar.Judgement
 
         /// <summary>Judges the notes. Call this every tick, even if there's no input.</summary>
         /// <remarks>
+        /// A keydown is judged by when it started, not by <paramref name="tick"/>.
         /// A hold note is judged by its start timing. If the stick leaves the pane before the end of the note,
         /// the note is changed to a miss. Releasing late doesn't matter.
         /// </remarks>
-        /// <param name="leftStick">The pane that the left stick is touching now, or null.</param>
-        /// <param name="rightStick">The pane that the right stick is touching now, or null.</param>
+        /// <param name="leftStick">The input of the left stick, or null if it touches nothing.</param>
+        /// <param name="rightStick">The input of the right stick, or null if it touches nothing.</param>
         /// <param name="tick">The current position of the song in milliseconds.</param>
-        public JudgeResult Process(PaneType? leftStick, PaneType? rightStick, double tick)
+        public JudgeResult Process(StickInput? leftStick, StickInput? rightStick, double tick)
         {
-            // A stick hits only at the moment it starts touching a pane, and a hit is used for one note at most.
-            PaneType? leftHit = leftStick != _previousLeftStick ? leftStick : null;
-            PaneType? rightHit = rightStick != _previousRightStick ? rightStick : null;
-            _previousLeftStick = leftStick;
-            _previousRightStick = rightStick;
+            // Only a keydown hits a note, and it's used for one note at most
+            var leftHit = leftStick?.Type == StickInputType.KeyDown ? leftStick : null;
+            var rightHit = rightStick?.Type == StickInputType.KeyDown ? rightStick : null;
 
             _completedNotes.Clear();
             _missedHolds.Clear();
@@ -120,22 +118,28 @@ namespace BidrumStar.Judgement
             while (index < _pendingNotes.Count)
             {
                 var note = _pendingNotes[index];
-                var difference = tick - note.Timing;
 
                 // The rest of the notes are too early to be judged
-                if (difference < -BadTiming)
+                if (tick - note.Timing < -BadTiming)
                 {
                     break;
                 }
 
+                var isLeft = note.Stick == StickType.LeftStick;
+                var hit = isLeft ? leftHit : rightHit;
+                if (hit?.Pane != note.Pane)
+                {
+                    hit = null;
+                }
+
+                var difference = (hit?.StartAt ?? tick) - note.Timing;
                 var absoluteDifference = Math.Abs(difference);
                 var accuracy = GetAccuracy(absoluteDifference);
                 var score = GetScore(absoluteDifference);
 
                 if (accuracy != HitAccuracy.Miss)
                 {
-                    var isLeft = note.Stick == StickType.LeftStick;
-                    if ((isLeft ? leftHit : rightHit) != note.Pane)
+                    if (hit == null)
                     {
                         index++;
                         continue;
@@ -210,7 +214,7 @@ namespace BidrumStar.Judgement
 
         /// <summary>Finishes the hold if its end is reached, or changes it to a miss if it's released early.</summary>
         /// <returns>Whether the hold is changed to a miss.</returns>
-        private bool UpdateHold(ref ActiveHold? activeHold, PaneType? stick, double tick)
+        private bool UpdateHold(ref ActiveHold? activeHold, StickInput? stick, double tick)
         {
             if (!(activeHold is { } hold))
             {
@@ -224,7 +228,8 @@ namespace BidrumStar.Judgement
                 return false;
             }
 
-            if (stick == hold.Note.Pane)
+            // A keydown on the same pane means that the stick was released in the meantime
+            if (stick?.Type == StickInputType.KeyPress && stick?.Pane == hold.Note.Pane)
             {
                 return false;
             }

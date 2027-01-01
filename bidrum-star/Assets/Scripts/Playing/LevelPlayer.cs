@@ -1,4 +1,5 @@
 using System;
+using BidrumStar.Inputs;
 using BidrumStar.Judgement;
 using BidrumStar.Songs;
 using TMPro;
@@ -50,16 +51,16 @@ namespace BidrumStar.Playing
         private float _lastHitTime = float.NegativeInfinity;
         private int? _renderedCombo;
 
-        /// <summary>Updates the input effect. Pass the pane that each stick is touching now, or null.</summary>
-        public void SetStickInput(PaneType? leftStick, PaneType? rightStick)
+        /// <summary>Updates the input effect. Pass null for a stick which touches nothing.</summary>
+        public void SetStickInput(StickInput? leftStick, StickInput? rightStick)
         {
-            if ((leftStick.HasValue && leftStick != _leftStick) || (rightStick.HasValue && rightStick != _rightStick))
+            if (leftStick?.Type == StickInputType.KeyDown || rightStick?.Type == StickInputType.KeyDown)
             {
                 _lastHitTime = Time.time;
             }
 
-            _leftStick = leftStick;
-            _rightStick = rightStick;
+            _leftStick = leftStick?.Pane;
+            _rightStick = rightStick?.Pane;
         }
 
         private void LateUpdate()

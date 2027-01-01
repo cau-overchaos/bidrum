@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using BidrumStar.Inputs;
 using BidrumStar.Judgement;
 using BidrumStar.Songs;
 
@@ -63,10 +64,10 @@ namespace BidrumStar.Playing
         }
 
         /// <summary>Judges the notes and updates what to display.</summary>
-        /// <param name="leftStick">The pane that the left stick is touching now, or null.</param>
-        /// <param name="rightStick">The pane that the right stick is touching now, or null.</param>
+        /// <param name="leftStick">The input of the left stick, or null if it touches nothing.</param>
+        /// <param name="rightStick">The input of the right stick, or null if it touches nothing.</param>
         /// <param name="tick">The current position of the song in milliseconds.</param>
-        public JudgeResult Process(PaneType? leftStick, PaneType? rightStick, double tick)
+        public JudgeResult Process(StickInput? leftStick, StickInput? rightStick, double tick)
         {
             var result = _judge.Process(leftStick, rightStick, tick);
             Health = result.CurrentHealth;
