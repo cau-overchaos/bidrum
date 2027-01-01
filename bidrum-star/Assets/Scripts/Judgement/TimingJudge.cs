@@ -55,6 +55,7 @@ namespace BidrumStar.Judgement
         private readonly List<PendingNote> _missedHolds = new();
 
         private readonly int[] _counts = new int[Enum.GetValues(typeof(HitAccuracy)).Length];
+        private readonly double _rush;
         private ActiveHold? _leftHold;
         private ActiveHold? _rightHold;
         private int _combo;
@@ -88,6 +89,7 @@ namespace BidrumStar.Judgement
         /// </param>
         public TimingJudge(ChartData chart, double rush = 1)
         {
+            _rush = rush;
             var chunks = chart.Chunks
                 .Where(chunk => chunk.Type == ChunkType.Note && chunk.Note != null && chunk.Timing.HasValue)
                 .ToList();
@@ -231,7 +233,61 @@ namespace BidrumStar.Judgement
                 Score = _score,
                 Health = _health,
                 MaxHealth = DefaultHealth,
+                Rush = _rush,
+                Rank = GetRank(),
             };
+        }
+
+        /// <summary>
+        /// The rank of the notes judged so far, or null if no note is judged or the speed of the song isn't normal.
+        /// </summary>
+        /// <remarks>
+        /// The score is compared with the lowest score when all notes have a certain accuracy. The ranks between
+        /// All Perfect (A) and All PPPPerfect (SSS+) divide that range.
+        /// </remarks>
+        private Rank? GetRank()
+        {
+            var noteCount = _counts.Sum();
+            if (_rush != 1 || noteCount == 0)
+            {
+                return null;
+            }
+
+            if (_health <= 0)
+            {
+                return Rank.F;
+            }
+
+            var allPPPPerfect = GetScore(PPPPerfectTiming) * noteCount;
+            var allPerfect = GetScore(PerfectTiming) * noteCount;
+            if (_score >= allPerfect)
+            {
+                var progress = (double)(_score - allPerfect) / (allPPPPerfect - allPerfect);
+                return progress switch
+                {
+                    >= 1 => Rank.SSSPlus,
+                    >= 0.75 => Rank.SSS,
+                    >= 0.625 => Rank.SSPlus,
+                    >= 0.5 => Rank.SS,
+                    >= 0.375 => Rank.SPlus,
+                    >= 0.25 => Rank.S,
+                    >= 0.125 => Rank.APlus,
+                    _ => Rank.A,
+                };
+            }
+
+            if (_score >= GetScore(GreatTiming) * noteCount)
+            {
+                return Rank.B;
+            }
+
+            if (_score >= GetScore(GoodTiming) * noteCount)
+            {
+                return Rank.C;
+            }
+
+            // The lowest score of Bad is 0 like Miss, so any score is better than All Miss
+            return _score > 0 ? Rank.D : Rank.E;
         }
 
         /// <summary>Finishes the hold if its end is reached, or changes it to a miss if it's released early.</summary>

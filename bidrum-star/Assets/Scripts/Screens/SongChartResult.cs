@@ -28,6 +28,7 @@ namespace BidrumStar.Screens
         [SerializeField] private TMP_Text maxCombo;
         [SerializeField] private TMP_Text health;
         [SerializeField] private TMP_Text score;
+        [SerializeField] private RankDisplay rank;
 
         private Vector2 _songCardPosition;
         private float _songCardScale;
@@ -59,6 +60,7 @@ namespace BidrumStar.Screens
             maxCombo.text = result.MaxCombo.ToString();
             health.text = $"{result.Health} / {result.MaxHealth}";
             score.text = result.Score.ToString("N0");
+            rank.Render(result);
         }
 
         private void Update()

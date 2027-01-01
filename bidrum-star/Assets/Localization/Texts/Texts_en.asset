@@ -64,6 +64,7 @@ MonoBehaviour:
   - rid: 3086550178125840560
   - rid: 3086550178125840561
   - rid: 3086550178125840562
+  - rid: 3086550178125840575
   references:
     version: 2
     RefIds:
@@ -430,3 +431,10 @@ MonoBehaviour:
         m_Metadata:
           m_Items: []
         m_Value: Darkens the background video, so that the notes are easier to see.
+    - rid: 3086550178125840575
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 23480449765376
+        m_Metadata:
+          m_Items: []
+        m_Value: RANK
