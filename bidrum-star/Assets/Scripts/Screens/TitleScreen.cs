@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 
 namespace BidrumStar.Screens
 {
-    /// <summary>Starts a new game when any key is pressed.</summary>
+    /// <summary>Makes the game fullscreen, and starts a new game when any key is pressed.</summary>
     public class TitleScreen : MonoBehaviour
     {
         [SerializeField] private HitDrumPrompt prompt;
@@ -13,6 +13,16 @@ namespace BidrumStar.Screens
         [SerializeField] private float logoScale = 1.04f;
         [Tooltip("In seconds")]
         [SerializeField] private float logoInterval = 2.4f;
+
+        private void Start()
+        {
+            // The player remembers the last window mode, so the default of the project isn't enough
+            if (Screen.fullScreenMode != FullScreenMode.FullScreenWindow)
+            {
+                var desktop = Screen.currentResolution;
+                Screen.SetResolution(desktop.width, desktop.height, FullScreenMode.FullScreenWindow);
+            }
+        }
 
         private void Update()
         {
