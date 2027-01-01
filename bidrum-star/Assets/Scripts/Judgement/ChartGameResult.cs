@@ -1,6 +1,6 @@
 namespace BidrumStar.Judgement
 {
-    public class LevelGameResult
+    public class ChartGameResult
     {
         public int PPPPerfectCount { get; internal set; }
         public int PerfectCount { get; internal set; }

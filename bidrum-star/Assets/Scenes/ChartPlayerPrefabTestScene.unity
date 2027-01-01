@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 600419369}
   - component: {fileID: 600419368}
   m_Layer: 0
-  m_Name: LevelPlayerPrefabTest
+  m_Name: ChartPlayerPrefabTest
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -147,8 +147,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a548d4b985a881baf8120d3424bb09e9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BidrumStar.Testing.LevelPlayerPrefabTest
-  levelPlayer: {fileID: 1940923784}
+  m_EditorClassIdentifier: Assembly-CSharp::BidrumStar.Testing.ChartPlayerPrefabTest
+  chartPlayer: {fileID: 1940923784}
   songJson: {fileID: 4900000, guid: 043849e2471f0a0e59a0fa538dffd146, type: 3}
   leadIn: 2
 --- !u!4 &600419369
@@ -364,7 +364,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7682281190217518230, guid: 8505016edc4e2f7fb84cc6435ec281bb, type: 3}
       propertyPath: m_Name
-      value: LevelPlayerPrefab
+      value: ChartPlayerPrefab
       objectReference: {fileID: 0}
     - target: {fileID: 9113224894207533143, guid: 8505016edc4e2f7fb84cc6435ec281bb, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -385,7 +385,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0493910c2207ad0788aa5eb276f11ebc, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BidrumStar.Playing.LevelPlayer
+  m_EditorClassIdentifier: Assembly-CSharp::BidrumStar.Playing.ChartPlayer
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

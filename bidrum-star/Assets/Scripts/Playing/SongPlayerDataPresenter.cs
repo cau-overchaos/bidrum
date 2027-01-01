@@ -7,9 +7,9 @@ using BidrumStar.Songs;
 namespace BidrumStar.Playing
 {
     /// <summary>
-    /// Presents a level played along with a song. Call <see cref="Process"/> every tick.
+    /// Presents a chart played along with a song. Call <see cref="Process"/> every tick.
     /// </summary>
-    public class SongPlayerDataPresenter : ILevelPlayerDataPresenter
+    public class SongPlayerDataPresenter : IChartPlayerDataPresenter
     {
         /// <summary>How far a note moves during one beat, in units of the note width.</summary>
         private const double DistancePerBeat = 4;
@@ -58,14 +58,14 @@ namespace BidrumStar.Playing
         public int MaxHealth => TimingJudge.DefaultHealth;
         public DisplayedBackgroundVideo? BackgroundVideo { get; private set; }
 
-        /// <param name="level">The level to play.</param>
+        /// <param name="chart">The chart to play.</param>
         /// <param name="backgroundVideoUrl">
         /// The video which starts with the song, or null if there's none. See <see cref="SongData.BackgroundVideoUrl"/>.
         /// </param>
-        public SongPlayerDataPresenter(LevelData level, string backgroundVideoUrl = null)
+        public SongPlayerDataPresenter(ChartData chart, string backgroundVideoUrl = null)
         {
-            _judge = new TimingJudge(level);
-            _bpm = level.Bpm;
+            _judge = new TimingJudge(chart);
+            _bpm = chart.Bpm;
             _backgroundVideoUrl = backgroundVideoUrl;
             UpdateBackgroundVideo(double.NegativeInfinity); // To load it
             Health = MaxHealth;
@@ -89,7 +89,7 @@ namespace BidrumStar.Playing
             return result;
         }
 
-        public LevelGameResult GetGameResult()
+        public ChartGameResult GetGameResult()
         {
             return _judge.GetGameResult();
         }

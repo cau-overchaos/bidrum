@@ -6,13 +6,13 @@ using UnityEngine;
 namespace BidrumStar.Playing
 {
     /// <summary>
-    /// Gives <see cref="LevelPlayer"/> what to render, from the current <see cref="ILevelPlayerDataPresenter"/>.
+    /// Gives <see cref="ChartPlayer"/> what to render, from the current <see cref="IChartPlayerDataPresenter"/>.
     /// Nothing is displayed if there's no presenter.
     /// </summary>
     [NoAutoStaticsCleanup] // Reset() does it
-    public static class LevelPlayerController
+    public static class ChartPlayerController
     {
-        private static ILevelPlayerDataPresenter _dataPresenter;
+        private static IChartPlayerDataPresenter _dataPresenter;
 
         public static IReadOnlyList<DisplayedNote> Notes =>
             _dataPresenter?.Notes ?? Array.Empty<DisplayedNote>();
@@ -30,7 +30,7 @@ namespace BidrumStar.Playing
         public static DisplayedBackgroundVideo? BackgroundVideo => _dataPresenter?.BackgroundVideo;
 
         /// <param name="dataPresenter">The presenter to use from now on, or null to display nothing.</param>
-        public static void SetDataPresenter(ILevelPlayerDataPresenter dataPresenter)
+        public static void SetDataPresenter(IChartPlayerDataPresenter dataPresenter)
         {
             _dataPresenter = dataPresenter;
         }

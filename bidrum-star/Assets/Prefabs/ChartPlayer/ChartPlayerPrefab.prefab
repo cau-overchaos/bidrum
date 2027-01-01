@@ -860,7 +860,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 81d1ce9b5b54b26c9bcbd55243c457cc, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BidrumStar.Playing.LevelPlayerPane
+  m_EditorClassIdentifier: Assembly-CSharp::BidrumStar.Playing.ChartPlayerPane
   paneType: 1
   background: {fileID: 9056485884005484657}
   idleAlpha: 0.4
@@ -1950,7 +1950,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 81d1ce9b5b54b26c9bcbd55243c457cc, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BidrumStar.Playing.LevelPlayerPane
+  m_EditorClassIdentifier: Assembly-CSharp::BidrumStar.Playing.ChartPlayerPane
   paneType: 0
   background: {fileID: 1406821898772876353}
   idleAlpha: 0.4
@@ -2214,7 +2214,7 @@ GameObject:
   - component: {fileID: 6110408027916966460}
   - component: {fileID: 6085367792056535043}
   m_Layer: 5
-  m_Name: LevelPlayerPrefab
+  m_Name: ChartPlayerPrefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2305,7 +2305,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0493910c2207ad0788aa5eb276f11ebc, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BidrumStar.Playing.LevelPlayer
+  m_EditorClassIdentifier: Assembly-CSharp::BidrumStar.Playing.ChartPlayer
   leftPane: {fileID: 8960534656134586844}
   rightPane: {fileID: 6080750490672383287}
   backgroundVideo: {fileID: 3264817164723845343}
@@ -2685,4 +2685,4 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ac6fec82501a4b004a26b8de8612b9fe, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BidrumStar.Playing.LevelPlayerBackgroundVideo
+  m_EditorClassIdentifier: Assembly-CSharp::BidrumStar.Playing.ChartPlayerBackgroundVideo

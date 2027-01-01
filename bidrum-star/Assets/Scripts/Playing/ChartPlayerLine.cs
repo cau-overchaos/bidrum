@@ -6,7 +6,7 @@ namespace BidrumStar.Playing
 {
     /// <summary>One of the two lines in a pane, on which the notes of one stick move.</summary>
     [Serializable]
-    internal class LevelPlayerLine
+    internal class ChartPlayerLine
     {
         [SerializeField] private Image notePrefab;
         [Tooltip("The art starts at its left edge and is mirrored on the left pane")]

@@ -28,12 +28,12 @@ namespace BidrumStar.Songs
             ? null
             : Path.Combine(Application.streamingAssetsPath, BackgroundVideo); // An absolute path is kept as it is
 
-        [JsonProperty("levels", Required = Required.Always)]
-        public List<LevelData> Levels = new();
+        [JsonProperty("charts", Required = Required.Always)]
+        public List<ChartData> Charts = new();
     }
 
     [Serializable]
-    public class LevelData
+    public class ChartData
     {
         [JsonProperty("artist", Required = Required.Always)]
         public string Artist;

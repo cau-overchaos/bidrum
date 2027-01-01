@@ -6,7 +6,7 @@ using BidrumStar.Songs;
 
 namespace BidrumStar.Judgement
 {
-    /// <summary>Judges the timing accuracy of drum hits while a level is played.</summary>
+    /// <summary>Judges the timing accuracy of drum hits while a chart is played.</summary>
     public class TimingJudge
     {
         // Judgement windows in milliseconds, e.g. 10 means -10ms ~ +10ms
@@ -72,9 +72,9 @@ namespace BidrumStar.Judgement
         /// <summary>The note that the right stick is holding now, or null.</summary>
         internal PendingNote? RightHold => _rightHold?.Note;
 
-        public TimingJudge(LevelData level)
+        public TimingJudge(ChartData chart)
         {
-            _pendingNotes = level.Chunks
+            _pendingNotes = chart.Chunks
                 .Where(chunk => chunk.Type == ChunkType.Note && chunk.Note != null && chunk.Timing.HasValue)
                 .Select(chunk => new PendingNote
                 {
@@ -194,9 +194,9 @@ namespace BidrumStar.Judgement
         }
 
         /// <summary>Creates a snapshot of the result so far.</summary>
-        public LevelGameResult GetGameResult()
+        public ChartGameResult GetGameResult()
         {
-            return new LevelGameResult
+            return new ChartGameResult
             {
                 PPPPerfectCount = _counts[(int)HitAccuracy.PPPPerfect],
                 PerfectCount = _counts[(int)HitAccuracy.Perfect],

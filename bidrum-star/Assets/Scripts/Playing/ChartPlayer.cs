@@ -9,19 +9,19 @@ using UnityEngine.UI;
 namespace BidrumStar.Playing
 {
     /// <summary>
-    /// Renders what <see cref="LevelPlayerController"/> gives.
+    /// Renders what <see cref="ChartPlayerController"/> gives.
     /// Only the input effect is handled here, by <see cref="SetStickInput"/>.
     /// </summary>
-    public class LevelPlayer : MonoBehaviour
+    public class ChartPlayer : MonoBehaviour
     {
         // Durations in seconds
         private const float BlinkInterval = 1f;
         private const float BlinkDuration = 0.3f;
         private const float JangguPulseDuration = 0.25f;
 
-        [SerializeField] private LevelPlayerPane leftPane;
-        [SerializeField] private LevelPlayerPane rightPane;
-        [SerializeField] private LevelPlayerBackgroundVideo backgroundVideo;
+        [SerializeField] private ChartPlayerPane leftPane;
+        [SerializeField] private ChartPlayerPane rightPane;
+        [SerializeField] private ChartPlayerBackgroundVideo backgroundVideo;
 
         [Header("Janggu")]
         [SerializeField] private RectTransform janggu;
@@ -56,7 +56,7 @@ namespace BidrumStar.Playing
         /// Whether the background video is ready to start, or there's none.
         /// Wait for it before starting the song, while the time of the presenter is negative.
         /// </summary>
-        public bool IsVideoLoaded => LevelPlayerController.BackgroundVideo is not { } video ||
+        public bool IsVideoLoaded => ChartPlayerController.BackgroundVideo is not { } video ||
             backgroundVideo.IsLoaded(video);
 
         /// <summary>Updates the input effect. Pass null for a stick which touches nothing.</summary>
@@ -73,12 +73,12 @@ namespace BidrumStar.Playing
 
         private void LateUpdate()
         {
-            backgroundVideo.Render(LevelPlayerController.BackgroundVideo);
+            backgroundVideo.Render(ChartPlayerController.BackgroundVideo);
             RenderInputEffect();
             RenderPane(leftPane);
             RenderPane(rightPane);
-            RenderAccuracy(LevelPlayerController.Accuracy);
-            RenderCombo(LevelPlayerController.Combo);
+            RenderAccuracy(ChartPlayerController.Accuracy);
+            RenderCombo(ChartPlayerController.Combo);
             RenderHealth();
         }
 
@@ -97,11 +97,11 @@ namespace BidrumStar.Playing
             return _leftStick == pane || _rightStick == pane;
         }
 
-        private static void RenderPane(LevelPlayerPane pane)
+        private static void RenderPane(ChartPlayerPane pane)
         {
-            pane.RenderBeatGuidelines(LevelPlayerController.BeatGuidelines);
-            pane.RenderNotes(LevelPlayerController.Notes);
-            pane.RenderHitNotes(LevelPlayerController.HitNotes);
+            pane.RenderBeatGuidelines(ChartPlayerController.BeatGuidelines);
+            pane.RenderNotes(ChartPlayerController.Notes);
+            pane.RenderHitNotes(ChartPlayerController.HitNotes);
         }
 
         private void RenderAccuracy(DisplayedAccuracy? accuracy)
@@ -131,8 +131,8 @@ namespace BidrumStar.Playing
 
         private void RenderHealth()
         {
-            var maxHealth = LevelPlayerController.MaxHealth;
-            var ratio = maxHealth > 0 ? Mathf.Clamp01((float)LevelPlayerController.Health / maxHealth) : 0;
+            var maxHealth = ChartPlayerController.MaxHealth;
+            var ratio = maxHealth > 0 ? Mathf.Clamp01((float)ChartPlayerController.Health / maxHealth) : 0;
             healthFill.anchorMax = new Vector2(ratio, healthFill.anchorMax.y);
         }
 

@@ -7,7 +7,7 @@ namespace BidrumStar.Playing
 {
     /// <summary>Plays the background video (BGA) in sync with the time that the presenter gives.</summary>
     [RequireComponent(typeof(VideoPlayer), typeof(RawImage), typeof(AspectRatioFitter))]
-    public class LevelPlayerBackgroundVideo : MonoBehaviour
+    public class ChartPlayerBackgroundVideo : MonoBehaviour
     {
         // In seconds
         /// <summary>A smaller gap is closed by changing the playback speed, otherwise by seeking.</summary>

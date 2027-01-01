@@ -3,10 +3,10 @@ using System.Collections.Generic;
 namespace BidrumStar.Playing
 {
     /// <summary>
-    /// Determines what the level player displays, e.g. for a song or a tutorial.
-    /// Pass it to <see cref="LevelPlayerController.SetDataPresenter"/>, and it's read every frame.
+    /// Determines what the chart player displays, e.g. for a song or a tutorial.
+    /// Pass it to <see cref="ChartPlayerController.SetDataPresenter"/>, and it's read every frame.
     /// </summary>
-    public interface ILevelPlayerDataPresenter
+    public interface IChartPlayerDataPresenter
     {
         /// <summary>Notes to display, including the holds that are being held or missed.</summary>
         IReadOnlyList<DisplayedNote> Notes { get; }

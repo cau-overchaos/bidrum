@@ -5,8 +5,8 @@ using UnityEngine.UI;
 
 namespace BidrumStar.Playing
 {
-    /// <summary>Renders one side of the level player.</summary>
-    public class LevelPlayerPane : MonoBehaviour
+    /// <summary>Renders one side of the chart player.</summary>
+    public class ChartPlayerPane : MonoBehaviour
     {
         [SerializeField] private PaneType paneType;
 
@@ -18,9 +18,9 @@ namespace BidrumStar.Playing
 
         [Header("Lines")]
         [Tooltip("The narrow line, for the stick of the other side")]
-        [SerializeField] private LevelPlayerLine topLine;
+        [SerializeField] private ChartPlayerLine topLine;
         [Tooltip("The wide line, for the stick of this side")]
-        [SerializeField] private LevelPlayerLine bottomLine;
+        [SerializeField] private ChartPlayerLine bottomLine;
         [Tooltip("The distance of position 1.0")]
         [SerializeField] private float noteWidth = 40;
         [Tooltip("How far a note flies up when it's hit")]
@@ -85,7 +85,7 @@ namespace BidrumStar.Playing
             bottomLine.Holds.End();
         }
 
-        private void RenderHold(LevelPlayerLine line, DisplayedNote note, float length)
+        private void RenderHold(ChartPlayerLine line, DisplayedNote note, float length)
         {
             var view = line.Holds.Next();
             var rect = view.rectTransform;
@@ -131,7 +131,7 @@ namespace BidrumStar.Playing
             _beatGuidelinePool.End();
         }
 
-        private LevelPlayerLine GetLine(StickType stick)
+        private ChartPlayerLine GetLine(StickType stick)
         {
             var isSameSide = (stick == StickType.LeftStick) == (paneType == PaneType.LeftPane);
             return isSameSide ? bottomLine : topLine;
