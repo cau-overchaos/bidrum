@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Title.unity
     guid: 46b40b84695df6bb9aa5e1f631b4dffa
   - enabled: 1
+    path: Assets/Scenes/Tutorial.unity
+    guid: 376e962cc0910de4d868781bb20b4339
+  - enabled: 1
     path: Assets/Scenes/SongSelection.unity
     guid: a93cb3b5aba74db95831c1e178e85a67
   - enabled: 1

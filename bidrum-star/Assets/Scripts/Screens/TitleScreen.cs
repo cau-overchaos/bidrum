@@ -23,7 +23,7 @@ namespace BidrumStar.Screens
             {
                 enabled = false; // The scene is changed in the next frame
                 GameContext.Reset();
-                SceneManager.LoadScene(SceneNames.SongSelection);
+                SceneManager.LoadScene(SceneNames.Tutorial);
             }
         }
     }
