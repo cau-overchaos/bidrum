@@ -237,7 +237,7 @@ MonoBehaviour:
         m_KeyId: 3965587476
         m_Metadata:
           m_Items: []
-        m_Value: 'Green note on the left:
+        m_Value: 'White note on the left:
 
           hit the left side with your left stick.'
     - rid: 3086550178125840506
@@ -255,7 +255,7 @@ MonoBehaviour:
         m_KeyId: 3965587478
         m_Metadata:
           m_Items: []
-        m_Value: 'Green note on the right:
+        m_Value: 'White note on the right:
 
           hit the right side with your right stick.'
     - rid: 3086550178125840508

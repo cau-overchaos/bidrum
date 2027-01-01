@@ -1139,7 +1139,7 @@ MonoBehaviour:
   hitNoteRise: 100
   idleHoldColor: {r: 0.75, g: 0.75, b: 0.75, a: 0.8}
   activeHoldColor: {r: 1, g: 1, b: 1, a: 1}
-  missedHoldColor: {r: 0.35, g: 0.35, b: 0.35, a: 0.7}
+  missedHoldColor: {r: 0.6, g: 0.6, b: 0.6, a: 0.35}
   beatGuidelinePrefab: {fileID: 1833937530259253095, guid: a08acd4c127699f0f9a978fa4ddf172b, type: 3}
   beatGuidelines: {fileID: 4825917333416319205}
   evenBeatColor: {r: 1, g: 1, b: 1, a: 0.24}
@@ -2285,7 +2285,7 @@ MonoBehaviour:
   hitNoteRise: 100
   idleHoldColor: {r: 0.75, g: 0.75, b: 0.75, a: 0.8}
   activeHoldColor: {r: 1, g: 1, b: 1, a: 1}
-  missedHoldColor: {r: 0.35, g: 0.35, b: 0.35, a: 0.7}
+  missedHoldColor: {r: 0.6, g: 0.6, b: 0.6, a: 0.35}
   beatGuidelinePrefab: {fileID: 1833937530259253095, guid: a08acd4c127699f0f9a978fa4ddf172b, type: 3}
   beatGuidelines: {fileID: 2268796004101539260}
   evenBeatColor: {r: 1, g: 1, b: 1, a: 0.24}

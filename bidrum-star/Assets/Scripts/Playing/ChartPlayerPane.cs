@@ -30,7 +30,7 @@ namespace BidrumStar.Playing
         [Header("Hold notes")]
         [SerializeField] private Color idleHoldColor = new(0.75f, 0.75f, 0.75f, 0.8f);
         [SerializeField] private Color activeHoldColor = Color.white;
-        [SerializeField] private Color missedHoldColor = new(0.35f, 0.35f, 0.35f, 0.7f);
+        [SerializeField] private Color missedHoldColor = new(0.6f, 0.6f, 0.6f, 0.35f);
 
         [Header("Beat guidelines")]
         [SerializeField] private Image beatGuidelinePrefab;
