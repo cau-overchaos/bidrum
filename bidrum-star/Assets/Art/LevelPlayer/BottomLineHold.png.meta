@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: c99d801b9cf012ae4bbaca6d0c593e7e
+guid: 4b35dfbff81dad2a3a0065117278f217
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8446627032668493931
-    second: LeftStickNote_0
+      213: 2776316088544910338
+    second: RightStickHold_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -52,7 +52,7 @@ TextureImporter:
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
-  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteBorder: {x: 4, y: 20, z: 24, w: 20}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: LeftStickNote_0
+      name: RightStickHold_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 200
-        height: 200
+        width: 96
+        height: 176
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5972597477d87ca80800000000000000
-      internalID: -8446627032668493931
+      spriteID: 20cdbe1e5c4778620800000000000000
+      internalID: 2776316088544910338
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      LeftStickNote_0: -8446627032668493931
+      RightStickHold_0: 2776316088544910338
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
