@@ -37,11 +37,11 @@ namespace BidrumStar.Selection
 
         /// <param name="position">The position from the center of the list.</param>
         /// <param name="selection">1 if the song is selected, 0 if not, and between them while it's moving.</param>
-        public void Render(Vector2 position, float scale, float selection)
+        public void Render(Vector2 position, float scale, float selection, float opacity)
         {
             transform.localPosition = position;
             transform.localScale = Vector3.one * scale;
-            _canvasGroup.alpha = 1;
+            _canvasGroup.alpha = opacity;
             border.color = Color.Lerp(normalBorderColor, selectedBorderColor, selection);
             var dimColor = dim.color;
             dimColor.a = Mathf.Lerp(unselectedDim, 0, selection);

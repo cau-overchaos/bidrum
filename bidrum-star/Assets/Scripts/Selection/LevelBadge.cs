@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace BidrumStar.Selection
 {
-    /// <summary>Displays the level of a chart.</summary>
+    /// <summary>Displays a choice of the level list: the level of a chart, or going back.</summary>
     public class LevelBadge : MonoBehaviour
     {
         [SerializeField] private Image background;
@@ -17,6 +17,7 @@ namespace BidrumStar.Selection
         [SerializeField] private Color normalColor = Color.cyan;
         [SerializeField] private Color hardColor = Color.yellow;
         [SerializeField] private Color veryHardColor = Color.red;
+        [SerializeField] private Color backColor = Color.white;
 
         public void Render(ChartData chart, bool isSelected)
         {
@@ -28,7 +29,17 @@ namespace BidrumStar.Selection
                 LevelCategory.VeryHard => ("VERY HARD", veryHardColor),
                 _ => throw new ArgumentOutOfRangeException(nameof(chart)),
             };
-            label.text = $"{text}  {chart.Level}";
+            Render($"{text}  {chart.Level}", color, isSelected);
+        }
+
+        public void RenderBack(bool isSelected)
+        {
+            Render("BACK", backColor, isSelected);
+        }
+
+        private void Render(string text, Color color, bool isSelected)
+        {
+            label.text = text;
             label.color = isSelected ? selectedTextColor : color;
             background.color = isSelected ? color : unselectedColor;
         }

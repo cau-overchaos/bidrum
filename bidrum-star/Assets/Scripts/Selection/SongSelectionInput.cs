@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using BidrumStar.Inputs;
 using BidrumStar.Songs;
 
@@ -7,21 +8,17 @@ namespace BidrumStar.Selection
     public enum SongSelectionCommand
     {
         None,
-        PreviousSong,
-        NextSong,
-        LowerLevel,
-        HigherLevel,
+        Left,
+        Right,
         Confirm,
     }
 
     /// <summary>
-    /// Converts stick hits into commands.
+    /// Converts stick hits into commands. It doesn't matter which stick hits the pane.
     /// <list type="bullet">
-    /// <item>Left stick on the left pane: previous song</item>
-    /// <item>Right stick on the right pane: next song</item>
-    /// <item>Both of them at once: confirm</item>
-    /// <item>Right stick on the left pane: lower level</item>
-    /// <item>Left stick on the right pane: higher level</item>
+    /// <item>Left pane: left</item>
+    /// <item>Right pane: right</item>
+    /// <item>Both panes at once: confirm</item>
     /// </list>
     /// </summary>
     public sealed class SongSelectionInput
@@ -29,59 +26,49 @@ namespace BidrumStar.Selection
         /// <summary>Two hits within this time are regarded as hitting both panes at once, in milliseconds.</summary>
         private const double BothPanesWindow = 100;
 
-        // The hits waiting for the other stick, in milliseconds
-        private double? _leftHit;
-        private double? _rightHit;
+        /// <summary>The hits which aren't converted yet, from the earliest.</summary>
+        private readonly List<StickInput> _hits = new();
 
         /// <summary>Call this every frame.</summary>
         /// <param name="tick">The current time in milliseconds, on the same clock as the inputs.</param>
         public SongSelectionCommand Process(StickInput? leftStick, StickInput? rightStick, double tick)
         {
-            if (IsHit(leftStick, PaneType.LeftPane))
+            AddHit(leftStick);
+            AddHit(rightStick);
+            if (_hits.Count == 0)
             {
-                _leftHit = leftStick.Value.StartAt;
+                return SongSelectionCommand.None;
             }
 
-            if (IsHit(rightStick, PaneType.RightPane))
+            _hits.Sort((a, b) => a.StartAt.CompareTo(b.StartAt));
+            var first = _hits[0];
+            if (_hits.Exists(hit => hit.Pane != first.Pane && IsAtOnce(hit, first)))
             {
-                _rightHit = rightStick.Value.StartAt;
-            }
-
-            var isLower = IsHit(rightStick, PaneType.LeftPane);
-            var isHigher = IsHit(leftStick, PaneType.RightPane);
-            if (isLower != isHigher)
-            {
-                return isLower ? SongSelectionCommand.LowerLevel : SongSelectionCommand.HigherLevel;
-            }
-
-            if (_leftHit.HasValue && _rightHit.HasValue &&
-                Math.Abs(_leftHit.Value - _rightHit.Value) <= BothPanesWindow)
-            {
-                _leftHit = null;
-                _rightHit = null;
+                _hits.RemoveAll(hit => IsAtOnce(hit, first));
                 return SongSelectionCommand.Confirm;
             }
 
-            // The earlier hit goes first
-            var isLeftFirst = _leftHit.HasValue && !(_rightHit < _leftHit);
-            if (isLeftFirst && tick - _leftHit > BothPanesWindow)
+            if (tick - first.StartAt <= BothPanesWindow)
             {
-                _leftHit = null;
-                return SongSelectionCommand.PreviousSong;
+                return SongSelectionCommand.None; // The other pane may be hit soon
             }
 
-            if (!isLeftFirst && tick - _rightHit > BothPanesWindow)
-            {
-                _rightHit = null;
-                return SongSelectionCommand.NextSong;
-            }
-
-            return SongSelectionCommand.None;
+            // Both sticks hitting the same pane at once are regarded as one hit
+            _hits.RemoveAll(hit => IsAtOnce(hit, first));
+            return first.Pane == PaneType.LeftPane ? SongSelectionCommand.Left : SongSelectionCommand.Right;
         }
 
-        private static bool IsHit(StickInput? stick, PaneType pane)
+        private void AddHit(StickInput? stick)
         {
-            return stick is { Type: StickInputType.KeyDown } input && input.Pane == pane;
+            if (stick is { Type: StickInputType.KeyDown } hit)
+            {
+                _hits.Add(hit);
+            }
+        }
+
+        private static bool IsAtOnce(StickInput a, StickInput b)
+        {
+            return Math.Abs(a.StartAt - b.StartAt) <= BothPanesWindow;
         }
     }
 }

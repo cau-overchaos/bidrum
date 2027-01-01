@@ -9,7 +9,7 @@ using UnityEngine.SceneManagement;
 namespace BidrumStar.Selection
 {
     /// <summary>
-    /// Lets the player select a song and the level of its chart, and plays it. The list is circular.
+    /// Lets the player select a song, and then the level of its chart, and plays it. The song list is circular.
     /// See <see cref="SongSelectionInput"/> for the controls.
     /// </summary>
     public class SongSelection : MonoBehaviour
@@ -19,6 +19,9 @@ namespace BidrumStar.Selection
         /// <summary>The cards farther than this from the selected one are hidden.</summary>
         private const int VisibleDistance = 4;
 
+        /// <summary>The chart index of the "Back" choice, which is at the left of the charts.</summary>
+        private const int BackIndex = -1;
+
         [Header("Prefabs")]
         [SerializeField] private SongCard songCardPrefab;
         [SerializeField] private LevelBadge levelBadgePrefab;
@@ -26,6 +29,7 @@ namespace BidrumStar.Selection
         [Header("Objects")]
         [SerializeField] private RectTransform songList;
         [SerializeField] private RectTransform levelList;
+        [SerializeField] private TMP_Text header;
         [SerializeField] private TMP_Text songCounter;
         [SerializeField] private TMP_Text emptyMessage;
 
@@ -38,6 +42,12 @@ namespace BidrumStar.Selection
         [Tooltip("How fast the cards move")]
         [SerializeField] private float scrollSpeed = 14;
 
+        [Header("Level selection")]
+        [Tooltip("Opacity of the other songs while selecting a level")]
+        [SerializeField, Range(0, 1)] private float otherSongOpacity = 0.15f;
+        [Tooltip("How fast the other songs fade")]
+        [SerializeField] private float fadeSpeed = 14;
+
         [Header("Confirm effect")]
         [SerializeField] private float confirmScale = 1.1f;
         [SerializeField] private float confirmDuration = 0.3f;
@@ -46,14 +56,17 @@ namespace BidrumStar.Selection
         private readonly List<SongCard> _cards = new();
         private readonly List<LevelBadge> _levelBadges = new();
 
+        private LevelBadge _backBadge;
         private KeyboardStickReader _stickReader;
         private List<SongData> _songs;
         private List<ChartData> _charts; // The charts of the selected song, sorted by the level
+        private bool _isSelectingChart;
         private int _chartIndex;
         private int _scrollTarget; // Not limited to the number of the songs, because the list is circular
         private float _scroll;
-        private bool _isConfirmed;
-        private float _confirmedTime;
+        private float _otherSongOpacity = 1;
+        private bool _isConfirmed; // Whether the chart is confirmed too
+        private float _confirmedTime = float.NegativeInfinity; // When a song or a chart is confirmed last
 
         private SongData SelectedSong => _songs[Modulo(_scrollTarget, _songs.Count)];
 
@@ -61,6 +74,8 @@ namespace BidrumStar.Selection
         {
             _stickReader = new KeyboardStickReader();
             _songs = SongDataLoader.LoadAll();
+            _backBadge = Instantiate(levelBadgePrefab, levelList);
+            _backBadge.gameObject.SetActive(false);
 
             // If there are only a few songs, they're repeated to fill the list
             while (_songs.Count > 0 && _cards.Count <= VisibleDistance * 2)
@@ -80,6 +95,7 @@ namespace BidrumStar.Selection
             if (!isEmpty)
             {
                 SelectSong(0);
+                SetSelectingChart(false);
             }
         }
 
@@ -101,6 +117,10 @@ namespace BidrumStar.Selection
             }
 
             _scroll = Mathf.Lerp(_scroll, _scrollTarget, 1 - Mathf.Exp(-scrollSpeed * Time.unscaledDeltaTime));
+            _otherSongOpacity = Mathf.Lerp(
+                _otherSongOpacity,
+                _isSelectingChart ? otherSongOpacity : 1,
+                1 - Mathf.Exp(-fadeSpeed * Time.unscaledDeltaTime));
             RenderCards();
         }
 
@@ -115,21 +135,51 @@ namespace BidrumStar.Selection
             var (leftStick, rightStick) = _stickReader.Read(tick);
             switch (_input.Process(leftStick, rightStick, tick))
             {
-                case SongSelectionCommand.PreviousSong:
-                    SelectSong(_scrollTarget - 1);
+                case SongSelectionCommand.Left:
+                    Move(-1);
                     break;
-                case SongSelectionCommand.NextSong:
-                    SelectSong(_scrollTarget + 1);
+                case SongSelectionCommand.Right:
+                    Move(1);
                     break;
-                case SongSelectionCommand.LowerLevel:
-                    SelectChart(_chartIndex - 1);
-                    break;
-                case SongSelectionCommand.HigherLevel:
-                    SelectChart(_chartIndex + 1);
-                    break;
-                case SongSelectionCommand.Confirm when _charts.Count > 0:
+                case SongSelectionCommand.Confirm:
                     Confirm();
                     break;
+            }
+        }
+
+        private void Move(int direction)
+        {
+            if (_isSelectingChart)
+            {
+                _chartIndex = Mathf.Clamp(_chartIndex + direction, BackIndex, _charts.Count - 1);
+                RenderLevels();
+            }
+            else
+            {
+                SelectSong(_scrollTarget + direction);
+            }
+        }
+
+        private void Confirm()
+        {
+            if (!_isSelectingChart)
+            {
+                if (_charts.Count > 0)
+                {
+                    _confirmedTime = Time.unscaledTime;
+                    SetSelectingChart(true);
+                }
+            }
+            else if (_chartIndex == BackIndex)
+            {
+                SetSelectingChart(false);
+            }
+            else
+            {
+                GameContext.CurrentlyPlayingSongId = SelectedSong.Id;
+                GameContext.CurrentlyPlayingSongChartLevel = _charts[_chartIndex].Level;
+                _isConfirmed = true;
+                _confirmedTime = Time.unscaledTime;
             }
         }
 
@@ -149,31 +199,32 @@ namespace BidrumStar.Selection
                 _levelBadges[i].gameObject.SetActive(i < _charts.Count);
             }
 
-            SelectChart(0);
+            RenderLevels();
         }
 
-        private void SelectChart(int index)
+        private void SetSelectingChart(bool isSelectingChart)
         {
-            _chartIndex = Mathf.Clamp(index, 0, Mathf.Max(_charts.Count - 1, 0));
+            _isSelectingChart = isSelectingChart;
+            _chartIndex = 0;
+            header.text = isSelectingChart ? "SELECT DIFFICULTY" : "SELECT SONG";
+            _backBadge.gameObject.SetActive(isSelectingChart);
+            RenderLevels();
+        }
+
+        private void RenderLevels()
+        {
+            _backBadge.RenderBack(_chartIndex == BackIndex);
             for (var i = 0; i < _charts.Count; i++)
             {
-                _levelBadges[i].Render(_charts[i], i == _chartIndex);
+                _levelBadges[i].Render(_charts[i], _isSelectingChart && i == _chartIndex);
             }
-        }
-
-        private void Confirm()
-        {
-            GameContext.CurrentlyPlayingSongId = SelectedSong.Id;
-            GameContext.CurrentlyPlayingSongChartLevel = _charts[_chartIndex].Level;
-            _isConfirmed = true;
-            _confirmedTime = Time.unscaledTime;
         }
 
         private void RenderCards()
         {
             var halfCount = _cards.Count / 2f;
             var confirmProgress = (Time.unscaledTime - _confirmedTime) / confirmDuration;
-            var selectedScale = _isConfirmed ? Mathf.Lerp(confirmScale, 1, confirmProgress) : 1;
+            var selectedScale = Mathf.Lerp(confirmScale, 1, confirmProgress);
 
             for (var i = 0; i < _cards.Count; i++)
             {
@@ -190,7 +241,8 @@ namespace BidrumStar.Selection
                 _cards[i].Render(
                     new Vector2(Mathf.Sign(offset) * x, 0),
                     Mathf.Lerp(unselectedScale, selectedScale, selection),
-                    selection);
+                    selection,
+                    Mathf.Lerp(_otherSongOpacity, 1, selection));
             }
         }
 
