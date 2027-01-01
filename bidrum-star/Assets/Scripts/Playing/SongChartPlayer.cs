@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using BidrumStar.Songs;
 using Newtonsoft.Json;
 using UnityEngine;
@@ -8,16 +9,15 @@ using UnityEngine.SceneManagement;
 namespace BidrumStar.Playing
 {
     /// <summary>
-    /// Plays the chart selected in <see cref="GameContext"/>, and goes to the next scene when the song is finished.
+    /// Plays the chart selected in <see cref="GameContext"/>. When the song is finished, it finishes the stage and goes
+    /// to the result. If the chart can't be played, it goes back to the song selection without using up the stage.
     /// </summary>
     public class SongChartPlayer : MonoBehaviour
     {
-        // TODO: Go to the SongChartResult scene when it's added
-        private const string NextSceneName = "SongSelection";
-
         [Tooltip("Time before the song starts, in seconds")]
         [SerializeField] private float leadIn = 2;
 
+        private SongData _song;
         private SongPlayer _songPlayer;
 
         private void Start()
@@ -26,20 +26,21 @@ namespace BidrumStar.Playing
             if (songId == null)
             {
                 Debug.LogWarning("No song is selected.");
-                Finish();
+                LoadScene(SceneNames.SongSelection);
                 return;
             }
 
             try
             {
-                _songPlayer = new SongPlayer(SongDataLoader.LoadById(songId));
+                _song = SongDataLoader.LoadById(songId);
+                _songPlayer = new SongPlayer(_song);
                 _songPlayer.Start(GameContext.CurrentlyPlayingSongChartLevel, leadIn);
             }
             catch (Exception e) when (e is JsonException or IOException or UnauthorizedAccessException
                                           or ArgumentException)
             {
                 Debug.LogError($"Failed to play the song: {songId}\n{e.Message}");
-                Finish();
+                LoadScene(SceneNames.SongSelection);
             }
         }
 
@@ -59,8 +60,15 @@ namespace BidrumStar.Playing
 
         private void Finish()
         {
+            var chart = _song.Charts.First(chart => chart.Level == GameContext.CurrentlyPlayingSongChartLevel);
+            GameContext.FinishStage(new PlayedChart(_song, chart, _songPlayer.GetGameResult()));
+            LoadScene(SceneNames.SongChartResult);
+        }
+
+        private void LoadScene(string sceneName)
+        {
             enabled = false; // The scene is changed in the next frame
-            SceneManager.LoadScene(NextSceneName);
+            SceneManager.LoadScene(sceneName);
         }
     }
 }

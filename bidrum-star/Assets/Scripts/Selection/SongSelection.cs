@@ -14,8 +14,6 @@ namespace BidrumStar.Selection
     /// </summary>
     public class SongSelection : MonoBehaviour
     {
-        private const string SongChartPlayerSceneName = "SongChartPlayer";
-
         /// <summary>The cards farther than this from the selected one are hidden.</summary>
         private const int VisibleDistance = 4;
 
@@ -31,6 +29,7 @@ namespace BidrumStar.Selection
         [SerializeField] private RectTransform levelList;
         [SerializeField] private TMP_Text header;
         [SerializeField] private TMP_Text songCounter;
+        [SerializeField] private TMP_Text stage;
         [SerializeField] private TMP_Text emptyMessage;
 
         [Header("Song list")]
@@ -74,6 +73,7 @@ namespace BidrumStar.Selection
         {
             _stickReader = new KeyboardStickReader();
             _songs = SongDataLoader.LoadAll();
+            stage.text = $"STAGE {GameContext.CurrentStage} / {GameContext.StageMax}";
             _backBadge = Instantiate(levelBadgePrefab, levelList);
             _backBadge.gameObject.SetActive(false);
 
@@ -113,7 +113,7 @@ namespace BidrumStar.Selection
             else if (Time.unscaledTime - _confirmedTime >= confirmDuration)
             {
                 enabled = false; // The scene is changed in the next frame
-                SceneManager.LoadScene(SongChartPlayerSceneName);
+                SceneManager.LoadScene(SceneNames.SongChartPlayer);
             }
 
             _scroll = Mathf.Lerp(_scroll, _scrollTarget, 1 - Mathf.Exp(-scrollSpeed * Time.unscaledDeltaTime));
