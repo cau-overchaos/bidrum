@@ -71,6 +71,16 @@ namespace BidrumStar.Playing
             _rightStick = rightStick?.Pane;
         }
 
+        private void OnEnable()
+        {
+            ChartPlayerController.Register(this);
+        }
+
+        private void OnDisable()
+        {
+            ChartPlayerController.Unregister(this);
+        }
+
         private void LateUpdate()
         {
             backgroundVideo.Render(ChartPlayerController.BackgroundVideo);

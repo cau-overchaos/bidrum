@@ -148,8 +148,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a548d4b985a881baf8120d3424bb09e9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BidrumStar.Testing.ChartPlayerPrefabTest
-  chartPlayer: {fileID: 1940923784}
   songJson: {fileID: 4900000, guid: 043849e2471f0a0e59a0fa538dffd146, type: 3}
+  chartLevel: 1
   leadIn: 2
 --- !u!4 &600419369
 Transform:
