@@ -1,0 +1,28 @@
+using System.Collections.Generic;
+
+namespace BidrumStar.Playing
+{
+    /// <summary>
+    /// Determines what the level player displays, e.g. for a song or a tutorial.
+    /// Pass it to <see cref="LevelPlayerController.SetDataPresenter"/>, and it's read every frame.
+    /// </summary>
+    public interface ILevelPlayerDataPresenter
+    {
+        /// <summary>Notes to display, including the holds that are being held or missed.</summary>
+        IReadOnlyList<DisplayedNote> Notes { get; }
+
+        /// <summary>Notes that are just hit, or held until the end, and are fading out.</summary>
+        IReadOnlyList<DisplayedHitNote> HitNotes { get; }
+
+        IReadOnlyList<DisplayedBeatGuideline> BeatGuidelines { get; }
+
+        /// <summary>Null if there's no accuracy to display.</summary>
+        DisplayedAccuracy? Accuracy { get; }
+
+        /// <summary>Null if there's no combo to display.</summary>
+        DisplayedCombo? Combo { get; }
+
+        int Health { get; }
+        int MaxHealth { get; }
+    }
+}

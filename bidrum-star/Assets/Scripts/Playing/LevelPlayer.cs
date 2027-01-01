@@ -8,7 +8,7 @@ using UnityEngine.UI;
 namespace BidrumStar.Playing
 {
     /// <summary>
-    /// Renders what <see cref="LevelPlayerController"/> determines.
+    /// Renders what <see cref="LevelPlayerController"/> gives.
     /// Only the input effect is handled here, by <see cref="SetStickInput"/>.
     /// </summary>
     public class LevelPlayer : MonoBehaviour
@@ -121,7 +121,8 @@ namespace BidrumStar.Playing
 
         private void RenderHealth()
         {
-            var ratio = (float)LevelPlayerController.Health / LevelPlayerController.MaxHealth;
+            var maxHealth = LevelPlayerController.MaxHealth;
+            var ratio = maxHealth > 0 ? Mathf.Clamp01((float)LevelPlayerController.Health / maxHealth) : 0;
             healthFill.anchorMax = new Vector2(ratio, healthFill.anchorMax.y);
         }
 
