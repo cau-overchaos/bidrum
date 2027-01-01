@@ -151,7 +151,8 @@ namespace BidrumStar.Selection
         {
             if (_isSelectingChart)
             {
-                _chartIndex = Mathf.Clamp(_chartIndex + direction, BackIndex, _charts.Count - 1);
+                // The list is circular, and it starts with the back button
+                _chartIndex = Modulo(_chartIndex + direction - BackIndex, _charts.Count + 1) + BackIndex;
                 RenderLevels();
             }
             else
