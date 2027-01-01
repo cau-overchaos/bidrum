@@ -52,6 +52,18 @@ MonoBehaviour:
   - rid: 3086550178125840513
   - rid: 3086550178125840514
   - rid: 3086550178125840515
+  - rid: 3086550178125840551
+  - rid: 3086550178125840552
+  - rid: 3086550178125840553
+  - rid: 3086550178125840554
+  - rid: 3086550178125840555
+  - rid: 3086550178125840556
+  - rid: 3086550178125840557
+  - rid: 3086550178125840558
+  - rid: 3086550178125840559
+  - rid: 3086550178125840560
+  - rid: 3086550178125840561
+  - rid: 3086550178125840562
   references:
     version: 2
     RefIds:
@@ -330,3 +342,91 @@ MonoBehaviour:
         m_Value: 'That''s all!
 
           Now, let''s play!'
+    - rid: 3086550178125840551
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19908630810624
+        m_Metadata:
+          m_Items: []
+        m_Value: SETTINGS
+    - rid: 3086550178125840552
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19908655976448
+        m_Metadata:
+          m_Items: []
+        m_Value: NOTE SPEED
+    - rid: 3086550178125840553
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19908655976449
+        m_Metadata:
+          m_Items: []
+        m_Value: NOTE BPM
+    - rid: 3086550178125840554
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19908660170752
+        m_Metadata:
+          m_Items: []
+        m_Value: RUSH
+    - rid: 3086550178125840555
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19908660170753
+        m_Metadata:
+          m_Items: []
+        m_Value: BGA DARK
+    - rid: 3086550178125840556
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19908660170754
+        m_Metadata:
+          m_Items: []
+        m_Value: ON
+    - rid: 3086550178125840557
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19908660170755
+        m_Metadata:
+          m_Items: []
+        m_Value: OFF
+    - rid: 3086550178125840558
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19908660170756
+        m_Metadata:
+          m_Items: []
+        m_Value: TURN ON
+    - rid: 3086550178125840559
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19908660170757
+        m_Metadata:
+          m_Items: []
+        m_Value: 'How fast the notes move, relative to the BPM of the song.
+
+          Speed and BPM can''t be used together.'
+    - rid: 3086550178125840560
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19908660170758
+        m_Metadata:
+          m_Items: []
+        m_Value: 'The notes move at the same speed in every song, as if its BPM were this.
+
+          Speed and BPM can''t be used together.'
+    - rid: 3086550178125840561
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19908660170759
+        m_Metadata:
+          m_Items: []
+        m_Value: How fast the song is played.
+    - rid: 3086550178125840562
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19908660170760
+        m_Metadata:
+          m_Items: []
+        m_Value: Darkens the background video, so that the notes are easier to see.

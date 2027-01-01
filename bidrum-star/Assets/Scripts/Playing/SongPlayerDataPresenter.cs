@@ -11,8 +11,8 @@ namespace BidrumStar.Playing
     /// </summary>
     public class SongPlayerDataPresenter : IChartPlayerDataPresenter
     {
-        /// <summary>How far a note moves during one beat, in units of the note width.</summary>
-        private const double DistancePerBeat = 4;
+        /// <summary>How far a note moves during one beat at speed 1, in units of the note width.</summary>
+        private const double DistancePerBeat = 1.6;
 
         /// <summary>Anything farther than this from the judgement line isn't displayed.</summary>
         private const double MaxDisplayDistance = 40;
@@ -43,7 +43,9 @@ namespace BidrumStar.Playing
         private readonly List<MissedHold> _missedHolds = new();
 
         private readonly TimingJudge _judge;
-        private readonly double _bpm;
+        private readonly double _bpm; // Including the rush
+        private readonly double _rush;
+        private readonly double _velocity; // How far a note moves in a millisecond
         private readonly string _backgroundVideoUrl;
         private TimingJudge.PendingNote? _leftHold;
         private TimingJudge.PendingNote? _rightHold;
@@ -62,6 +64,7 @@ namespace BidrumStar.Playing
         public int MaxHealth => TimingJudge.DefaultHealth;
         public DisplayedBackgroundVideo? BackgroundVideo { get; private set; }
         public string CoverImageUrl { get; }
+        public bool IsBackgroundDark { get; }
 
         /// <param name="chart">The chart to play.</param>
         /// <param name="backgroundVideoUrl">
@@ -70,10 +73,16 @@ namespace BidrumStar.Playing
         /// <param name="coverImageUrl">
         /// The image to display if there's no video, or null if there's none. See <see cref="SongData.CoverImageUrl"/>.
         /// </param>
-        public SongPlayerDataPresenter(ChartData chart, string backgroundVideoUrl = null, string coverImageUrl = null)
+        /// <param name="settings">How to play the chart, or null to use the default settings.</param>
+        public SongPlayerDataPresenter(ChartData chart, string backgroundVideoUrl = null, string coverImageUrl = null,
+            ChartPlaySettings settings = null)
         {
-            _judge = new TimingJudge(chart);
-            _bpm = chart.Bpm;
+            settings ??= new ChartPlaySettings();
+            _rush = settings.Rush;
+            _judge = new TimingJudge(chart, _rush);
+            _bpm = chart.Bpm * _rush;
+            _velocity = (settings.Bpm ?? _bpm * settings.Speed.Value) * DistancePerBeat / 60000;
+            IsBackgroundDark = settings.IsBgaDark;
             _backgroundVideoUrl = backgroundVideoUrl;
             CoverImageUrl = coverImageUrl;
             UpdateBackgroundVideo(double.NegativeInfinity); // To load it
@@ -83,7 +92,9 @@ namespace BidrumStar.Playing
         /// <summary>Judges the notes and updates what to display.</summary>
         /// <param name="leftStick">The input of the left stick, or null if it touches nothing.</param>
         /// <param name="rightStick">The input of the right stick, or null if it touches nothing.</param>
-        /// <param name="tick">The current position of the song in milliseconds.</param>
+        /// <param name="tick">
+        /// The time since the song started in milliseconds. It's the real time, which isn't affected by the rush.
+        /// </param>
         public JudgeResult Process(StickInput? leftStick, StickInput? rightStick, double tick)
         {
             var result = _judge.Process(leftStick, rightStick, tick);
@@ -255,20 +266,20 @@ namespace BidrumStar.Playing
                     break;
                 }
 
-                _beatBands.Add(new DisplayedBeatBand((float)position, (float)(position + DistancePerBeat)));
+                _beatBands.Add(new DisplayedBeatBand((float)position, (float)(position + beatDuration * _velocity)));
             }
         }
 
         private void UpdateBackgroundVideo(double tick)
         {
             BackgroundVideo = _backgroundVideoUrl != null
-                ? new DisplayedBackgroundVideo(_backgroundVideoUrl, tick / 1000)
+                ? new DisplayedBackgroundVideo(_backgroundVideoUrl, tick * _rush / 1000, _rush)
                 : null;
         }
 
         private double GetPosition(double timing, double tick)
         {
-            return (timing - tick) * _bpm * DistancePerBeat / 60000;
+            return (timing - tick) * _velocity;
         }
     }
 }

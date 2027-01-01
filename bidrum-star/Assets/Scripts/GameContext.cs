@@ -1,4 +1,5 @@
 using System;
+using BidrumStar.Playing;
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
@@ -23,6 +24,9 @@ namespace BidrumStar
         /// <summary>The <see cref="Songs.ChartData.Level"/> of the chart to play.</summary>
         public static int CurrentlyPlayingSongChartLevel { get; set; }
 
+        /// <summary>How to play the charts, which is kept until the game is over.</summary>
+        public static ChartPlaySettings ChartPlaySettings { get; private set; } = new();
+
         /// <summary>The chart of the last finished stage, or null if no stage is finished yet.</summary>
         public static PlayedChart LastPlayedChart { get; private set; }
 
@@ -35,6 +39,7 @@ namespace BidrumStar
             CurrentlyPlayingSongId = null;
             CurrentlyPlayingSongChartLevel = 0;
             LastPlayedChart = null;
+            ChartPlaySettings = new ChartPlaySettings();
         }
 
         /// <summary>Uses up a stage and keeps its result.</summary>

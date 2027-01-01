@@ -26,7 +26,7 @@ namespace BidrumStar.Judgement
             public double Timing;
 
             /// <summary>Hold duration in milliseconds, or null if it's a normal note.</summary>
-            public int? Duration;
+            public double? Duration;
 
             /// <summary>Whether the other stick has a note which starts at the same timing.</summary>
             public bool IsSimultaneous;
@@ -81,7 +81,12 @@ namespace BidrumStar.Judgement
         /// <summary>The note that the right stick is holding now, or null.</summary>
         internal PendingNote? RightHold => _rightHold?.Note;
 
-        public TimingJudge(ChartData chart)
+        /// <param name="chart">The chart to judge.</param>
+        /// <param name="rush">
+        /// The playback speed of the song. All times of this class are the real time, so the judgement isn't stricter
+        /// even if the song is faster.
+        /// </param>
+        public TimingJudge(ChartData chart, double rush = 1)
         {
             var chunks = chart.Chunks
                 .Where(chunk => chunk.Type == ChunkType.Note && chunk.Note != null && chunk.Timing.HasValue)
@@ -92,10 +97,10 @@ namespace BidrumStar.Judgement
                 {
                     Stick = chunk.Note.StickType,
                     Pane = chunk.Note.PaneType,
-                    Timing = chunk.Timing.Value,
-                    Duration = chunk.Note.Duration,
+                    Timing = chunk.Timing.Value / rush,
+                    Duration = chunk.Note.Duration / rush,
                     IsSimultaneous = sticksByTiming[chunk.Timing.Value].Any(stick => stick != chunk.Note.StickType),
-                    ComboInterval = chunk.Note.BeatPerCombo * 60000 / chart.Bpm,
+                    ComboInterval = chunk.Note.BeatPerCombo * 60000 / (chart.Bpm * rush),
                 })
                 .OrderBy(note => note.Timing)
                 .ToList();
@@ -112,7 +117,7 @@ namespace BidrumStar.Judgement
         /// </remarks>
         /// <param name="leftStick">The input of the left stick, or null if it touches nothing.</param>
         /// <param name="rightStick">The input of the right stick, or null if it touches nothing.</param>
-        /// <param name="tick">The current position of the song in milliseconds.</param>
+        /// <param name="tick">The time since the song started in milliseconds.</param>
         public JudgeResult Process(StickInput? leftStick, StickInput? rightStick, double tick)
         {
             // Only a keydown hits a note, and it's used for one note at most

@@ -27,6 +27,7 @@ namespace BidrumStar.Playing
         private double _dspOffset;
         private bool _isScheduled;
         private bool _isLoadFinished;
+        private double _rush = 1;
 
         /// <summary>Whether the music can start without a delay. It's also true if the music can't be played.</summary>
         public bool IsLoaded
@@ -43,8 +44,12 @@ namespace BidrumStar.Playing
             }
         }
 
-        /// <summary>The length in seconds. It's 0 if the music isn't loaded or can't be played.</summary>
-        public double Length => _source.clip != null ? (double)_source.clip.samples / _source.clip.frequency : 0;
+        /// <summary>
+        /// How long it takes to play the music in seconds. It's 0 if the music isn't loaded or can't be played.
+        /// </summary>
+        public double Length => _source.clip != null ? _source.clip.samples / SamplesPerSecond : 0;
+
+        private double SamplesPerSecond => _source.clip.frequency * _rush;
 
         /// <param name="url">The file path or URL.</param>
         public SongMusic(string url)
@@ -59,15 +64,18 @@ namespace BidrumStar.Playing
         }
 
         /// <summary>Stops the music, so that it can be played from the beginning again.</summary>
-        public void Stop()
+        /// <param name="rush">The playback speed from now on. The pitch is also changed by it.</param>
+        public void Stop(double rush)
         {
             _source.Stop();
+            _source.pitch = (float)rush;
+            _rush = rush;
             _isScheduled = false;
             _dspOffset = double.NegativeInfinity;
         }
 
         /// <summary>Starts the music when the time comes, and keeps it in sync. Call this every frame.</summary>
-        /// <param name="time">The current position of the song in seconds. It's negative before the start.</param>
+        /// <param name="time">The time since the song started in seconds. It's negative before the start.</param>
         public void Synchronize(double time)
         {
             if (_source.clip == null || time >= Length)
@@ -96,7 +104,7 @@ namespace BidrumStar.Playing
                 return;
             }
 
-            var position = (double)_source.timeSamples / _source.clip.frequency;
+            var position = _source.timeSamples / SamplesPerSecond;
             if (Math.Abs(time - position) > MaxGap)
             {
                 if (!_source.isPlaying)
@@ -104,7 +112,7 @@ namespace BidrumStar.Playing
                     _source.Play();
                 }
 
-                _source.timeSamples = Math.Min((int)(time * _source.clip.frequency), _source.clip.samples - 1);
+                _source.timeSamples = Math.Min((int)(time * SamplesPerSecond), _source.clip.samples - 1);
             }
         }
 

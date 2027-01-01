@@ -21,6 +21,7 @@ namespace BidrumStar.Playing
         /// <summary>The clock is still the old one for a while after a seek, so don't seek again soon.</summary>
         private const float SeekInterval = 1;
 
+        // Relative to the speed that the presenter gives
         private const float MinSpeed = 0.5f;
         private const float MaxSpeed = 1.5f;
 
@@ -78,7 +79,7 @@ namespace BidrumStar.Playing
 
             if (url != null && _player.isPrepared && !_hasFailed)
             {
-                Synchronize(time);
+                Synchronize(time, (float)video.Value.Speed);
                 _image.texture = _player.texture;
                 _fitter.aspectRatio = (float)_player.width / _player.height;
             }
@@ -101,7 +102,7 @@ namespace BidrumStar.Playing
             }
         }
 
-        private void Synchronize(double time)
+        private void Synchronize(double time, float speed)
         {
             // The time stops when the game is paused. After the end, the last frame remains.
             // Start at the frame closest to zero, not at the first one after it.
@@ -126,11 +127,11 @@ namespace BidrumStar.Playing
             var gap = time - _player.clockTime;
             if (Math.Abs(gap) <= MaxGap)
             {
-                _player.playbackSpeed = Mathf.Clamp((float)(1 + gap / GapClosingDuration), MinSpeed, MaxSpeed);
+                _player.playbackSpeed = speed * Mathf.Clamp((float)(1 + gap / GapClosingDuration), MinSpeed, MaxSpeed);
             }
             else if (Time.unscaledTime - _lastSeekTime > SeekInterval)
             {
-                _player.playbackSpeed = 1;
+                _player.playbackSpeed = speed;
                 _player.time = Math.Max(time, 0);
                 _lastSeekTime = Time.unscaledTime;
             }

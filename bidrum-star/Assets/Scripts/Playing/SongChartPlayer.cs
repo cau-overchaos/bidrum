@@ -34,7 +34,7 @@ namespace BidrumStar.Playing
             {
                 _song = SongDataLoader.LoadById(songId);
                 _songPlayer = new SongPlayer(_song);
-                _songPlayer.Start(GameContext.CurrentlyPlayingSongChartLevel, leadIn);
+                _songPlayer.Start(GameContext.CurrentlyPlayingSongChartLevel, GameContext.ChartPlaySettings, leadIn);
             }
             catch (Exception e) when (e is JsonException or IOException or UnauthorizedAccessException
                                           or ArgumentException)

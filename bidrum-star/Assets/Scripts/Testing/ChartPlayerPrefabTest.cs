@@ -18,7 +18,7 @@ namespace BidrumStar.Testing
         private void Start()
         {
             _songPlayer = new SongPlayer(SongJsonParser.Parse(songJson.text));
-            _songPlayer.Start(chartLevel, leadIn);
+            _songPlayer.Start(chartLevel, GameContext.ChartPlaySettings, leadIn);
         }
 
         private void Update()
@@ -26,7 +26,7 @@ namespace BidrumStar.Testing
             _songPlayer.ProcessTick();
             if (_songPlayer.IsSongFinished)
             {
-                _songPlayer.Start(chartLevel, leadIn);
+                _songPlayer.Start(chartLevel, GameContext.ChartPlaySettings, leadIn);
             }
         }
 

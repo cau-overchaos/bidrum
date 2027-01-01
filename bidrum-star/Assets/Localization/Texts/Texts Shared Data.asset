@@ -192,6 +192,66 @@ MonoBehaviour:
     m_Flags: 0
     m_Metadata:
       m_Items: []
+  - m_Id: 19908630810624
+    m_Key: settings.header
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19908655976448
+    m_Key: settings.speed
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19908655976449
+    m_Key: settings.bpm
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19908660170752
+    m_Key: settings.rush
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19908660170753
+    m_Key: settings.bga-dark
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19908660170754
+    m_Key: settings.on
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19908660170755
+    m_Key: settings.off
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19908660170756
+    m_Key: settings.turn-on
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19908660170757
+    m_Key: settings.speed.description
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19908660170758
+    m_Key: settings.bpm.description
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19908660170759
+    m_Key: settings.rush.description
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19908660170760
+    m_Key: settings.bga-dark.description
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   references:

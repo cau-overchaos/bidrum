@@ -31,7 +31,8 @@ namespace BidrumStar.Playing
         private double _endTick;
         private bool _isLoading;
 
-        // The same clock as the key presses, so that they're judged accurately
+        // The time since the song started, which isn't affected by the rush.
+        // The same clock as the key presses, so that they're judged accurately.
         private double Tick => (Time.realtimeSinceStartupAsDouble - _startTime) * 1000;
 
         /// <summary>Whether the music is over, and the judgement of the last note was shown for a while.</summary>
@@ -59,11 +60,12 @@ namespace BidrumStar.Playing
         /// Starts the song from the beginning. It can be called again to restart it or to play another chart.
         /// </summary>
         /// <param name="chartLevel">The <see cref="ChartData.Level"/> of the chart to play.</param>
+        /// <param name="settings">How to play the chart.</param>
         /// <param name="leadIn">
         /// Time before the song starts, in seconds. It begins after the music and the video are loaded.
         /// </param>
         /// <exception cref="ArgumentException">There's no chart of the level.</exception>
-        public void Start(int chartLevel, double leadIn = 2)
+        public void Start(int chartLevel, ChartPlaySettings settings, double leadIn = 2)
         {
             if (!_charts.TryGetValue(chartLevel, out var chart))
             {
@@ -75,14 +77,14 @@ namespace BidrumStar.Playing
             _endTick = EndDelay + chart.Chunks
                 .Select(chunk => (chunk.Timing ?? 0) + (chunk.Note?.Duration ?? 0))
                 .DefaultIfEmpty()
-                .Max();
+                .Max() / settings.Rush;
             _isLoading = true;
             IsSongFinished = false;
-            _music?.Stop();
+            _music?.Stop(settings.Rush);
             _stickReader.Read(0); // Drop the keys pressed before the start
 
             // A presenter plays its chart only once
-            _presenter = new SongPlayerDataPresenter(chart, _backgroundVideoUrl, _coverImageUrl);
+            _presenter = new SongPlayerDataPresenter(chart, _backgroundVideoUrl, _coverImageUrl, settings);
             _presenter.Process(null, null, -leadIn * 1000); // To display the chart from this frame
             ChartPlayerController.SetDataPresenter(_presenter);
         }

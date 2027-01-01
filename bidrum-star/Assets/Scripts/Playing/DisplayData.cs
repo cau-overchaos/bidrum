@@ -110,10 +110,14 @@ namespace BidrumStar.Playing
         /// <summary>The position in seconds. If it's negative, the video is loaded but not displayed yet.</summary>
         public double Time { get; }
 
-        public DisplayedBackgroundVideo(string url, double time)
+        /// <summary>How fast the time goes, e.g. 1.5 if the song is played 1.5 times as fast.</summary>
+        public double Speed { get; }
+
+        public DisplayedBackgroundVideo(string url, double time, double speed = 1)
         {
             Url = url;
             Time = time;
+            Speed = speed;
         }
     }
 }

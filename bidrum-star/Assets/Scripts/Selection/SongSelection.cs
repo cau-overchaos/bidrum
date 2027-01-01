@@ -10,6 +10,7 @@ namespace BidrumStar.Selection
 {
     /// <summary>
     /// Lets the player select a song, and then the level of its chart, and plays it. The song list is circular.
+    /// The settings can also be changed before selecting a level.
     /// See <see cref="SongSelectionInput"/> for the controls.
     /// </summary>
     public class SongSelection : MonoBehaviour
@@ -17,8 +18,9 @@ namespace BidrumStar.Selection
         /// <summary>The cards farther than this from the selected one are hidden.</summary>
         private const int VisibleDistance = 4;
 
-        /// <summary>The chart index of the "Back" choice, which is at the left of the charts.</summary>
-        private const int BackIndex = -1;
+        // The chart indexes of the choices at the left of the charts
+        private const int BackIndex = -2;
+        private const int SettingsIndex = -1;
 
         [Header("Prefabs")]
         [SerializeField] private SongCard songCardPrefab;
@@ -31,6 +33,7 @@ namespace BidrumStar.Selection
         [SerializeField] private TMP_Text songCounter;
         [SerializeField] private TMP_Text stage;
         [SerializeField] private TMP_Text emptyMessage;
+        [SerializeField] private ChartPlaySettingsScreen settingsScreen;
 
         [Header("Song list")]
         [Tooltip("Distance between the selected card and the next one")]
@@ -56,6 +59,7 @@ namespace BidrumStar.Selection
         private readonly List<LevelBadge> _levelBadges = new();
 
         private LevelBadge _backBadge;
+        private LevelBadge _settingsBadge;
         private KeyboardStickReader _stickReader;
         private List<SongData> _songs;
         private List<ChartData> _charts; // The charts of the selected song, sorted by the level
@@ -76,6 +80,8 @@ namespace BidrumStar.Selection
             stage.text = Texts.Get("stage", GameContext.CurrentStage, GameContext.StageMax);
             _backBadge = Instantiate(levelBadgePrefab, levelList);
             _backBadge.gameObject.SetActive(false);
+            _settingsBadge = Instantiate(levelBadgePrefab, levelList);
+            _settingsBadge.gameObject.SetActive(false);
 
             // If there are only a few songs, they're repeated to fill the list
             while (_songs.Count > 0 && _cards.Count <= VisibleDistance * 2)
@@ -133,7 +139,14 @@ namespace BidrumStar.Selection
         {
             var tick = Time.realtimeSinceStartupAsDouble * 1000;
             var (leftStick, rightStick) = _stickReader.Read(tick);
-            switch (_input.Process(leftStick, rightStick, tick))
+            var command = _input.Process(leftStick, rightStick, tick);
+            if (settingsScreen.IsOpen)
+            {
+                settingsScreen.Process(command);
+                return;
+            }
+
+            switch (command)
             {
                 case SongSelectionCommand.Left:
                     Move(-1);
@@ -152,7 +165,7 @@ namespace BidrumStar.Selection
             if (_isSelectingChart)
             {
                 // The list is circular, and it starts with the back button
-                _chartIndex = Modulo(_chartIndex + direction - BackIndex, _charts.Count + 1) + BackIndex;
+                _chartIndex = Modulo(_chartIndex + direction - BackIndex, _charts.Count - BackIndex) + BackIndex;
                 RenderLevels();
             }
             else
@@ -174,6 +187,10 @@ namespace BidrumStar.Selection
             else if (_chartIndex == BackIndex)
             {
                 SetSelectingChart(false);
+            }
+            else if (_chartIndex == SettingsIndex)
+            {
+                settingsScreen.Open();
             }
             else
             {
@@ -209,12 +226,14 @@ namespace BidrumStar.Selection
             _chartIndex = 0;
             header.text = Texts.Get(isSelectingChart ? "selection.select-difficulty" : "selection.select-song");
             _backBadge.gameObject.SetActive(isSelectingChart);
+            _settingsBadge.gameObject.SetActive(isSelectingChart);
             RenderLevels();
         }
 
         private void RenderLevels()
         {
-            _backBadge.RenderBack(_chartIndex == BackIndex);
+            _backBadge.RenderText(Texts.Get("level.back"), _chartIndex == BackIndex);
+            _settingsBadge.RenderText(Texts.Get("settings.header"), _chartIndex == SettingsIndex);
             for (var i = 0; i < _charts.Count; i++)
             {
                 _levelBadges[i].Render(_charts[i], _isSelectingChart && i == _chartIndex);

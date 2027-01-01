@@ -24,6 +24,8 @@ namespace BidrumStar.Playing
         [SerializeField] private ChartPlayerBackgroundVideo backgroundVideo;
         [Tooltip("Displayed if there's no background video")]
         [SerializeField] private ChartPlayerCoverImage coverImage;
+        [Tooltip("Covers the background to darken it, if the player wants")]
+        [SerializeField] private Image backgroundDim;
 
         [Header("Janggu")]
         [SerializeField] private RectTransform janggu;
@@ -101,6 +103,7 @@ namespace BidrumStar.Playing
 
             var hasVideo = video.HasValue && !backgroundVideo.HasFailed;
             coverImage.Render(hasVideo ? null : ChartPlayerController.CoverImageUrl);
+            backgroundDim.enabled = ChartPlayerController.IsBackgroundDark;
         }
 
         private void RenderInputEffect()

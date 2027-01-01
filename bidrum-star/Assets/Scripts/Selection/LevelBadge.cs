@@ -2,11 +2,12 @@ using System;
 using BidrumStar.Songs;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 namespace BidrumStar.Selection
 {
-    /// <summary>Displays a choice of the level list: the level of a chart, or going back.</summary>
+    /// <summary>Displays a choice of the level list: the level of a chart, or a text such as going back.</summary>
     public class LevelBadge : MonoBehaviour
     {
         [SerializeField] private Image background;
@@ -17,7 +18,8 @@ namespace BidrumStar.Selection
         [SerializeField] private Color normalColor = Color.cyan;
         [SerializeField] private Color hardColor = Color.yellow;
         [SerializeField] private Color veryHardColor = Color.red;
-        [SerializeField] private Color backColor = Color.white;
+        [FormerlySerializedAs("backColor")]
+        [SerializeField] private Color textColor = Color.white;
 
         public void Render(ChartData chart, bool isSelected)
         {
@@ -32,9 +34,9 @@ namespace BidrumStar.Selection
             Render($"{Texts.Get(textKey)}  {chart.Level}", color, isSelected);
         }
 
-        public void RenderBack(bool isSelected)
+        public void RenderText(string text, bool isSelected)
         {
-            Render(Texts.Get("level.back"), backColor, isSelected);
+            Render(text, textColor, isSelected);
         }
 
         private void Render(string text, Color color, bool isSelected)

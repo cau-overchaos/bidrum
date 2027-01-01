@@ -34,5 +34,8 @@ namespace BidrumStar.Playing
         /// Null if there's none.
         /// </summary>
         string CoverImageUrl { get; }
+
+        /// <summary>Whether to darken the background video or the cover image.</summary>
+        bool IsBackgroundDark { get; }
     }
 }
