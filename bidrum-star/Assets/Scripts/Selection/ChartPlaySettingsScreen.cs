@@ -81,6 +81,11 @@ namespace BidrumStar.Selection
             Render();
         }
 
+        public void Close()
+        {
+            gameObject.SetActive(false);
+        }
+
         /// <summary>Call this while it's open. It's closed when the player goes back.</summary>
         public void Process(SongSelectionCommand command)
         {
@@ -125,7 +130,7 @@ namespace BidrumStar.Selection
             switch (_item)
             {
                 case Item.Back:
-                    gameObject.SetActive(false);
+                    Close();
                     break;
                 case Item.BgaDark:
                     Settings.IsBgaDark = !Settings.IsBgaDark; // There are only two values

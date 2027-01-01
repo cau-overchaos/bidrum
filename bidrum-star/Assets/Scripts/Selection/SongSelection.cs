@@ -11,6 +11,7 @@ namespace BidrumStar.Selection
     /// <summary>
     /// Lets the player select a song, and then the level of its chart, and plays it. The song list is circular.
     /// The settings can also be changed before selecting a level.
+    /// If no chart is selected until the time is over, a random one is played.
     /// See <see cref="SongSelectionInput"/> for the controls.
     /// </summary>
     public class SongSelection : MonoBehaviour
@@ -34,6 +35,8 @@ namespace BidrumStar.Selection
         [SerializeField] private TMP_Text stage;
         [SerializeField] private TMP_Text emptyMessage;
         [SerializeField] private ChartPlaySettingsScreen settingsScreen;
+        [Tooltip("Displayed over the settings too, because they share the time")]
+        [SerializeField] private SelectionTimer timer;
 
         [Header("Song list")]
         [Tooltip("Distance between the selected card and the next one")]
@@ -53,6 +56,8 @@ namespace BidrumStar.Selection
         [Header("Confirm effect")]
         [SerializeField] private float confirmScale = 1.1f;
         [SerializeField] private float confirmDuration = 0.3f;
+        [Tooltip("Time to show the chart selected at random before it's played, in seconds")]
+        [SerializeField] private float randomChartDuration = 1.5f;
 
         private readonly SongSelectionInput _input = new();
         private readonly List<SongCard> _cards = new();
@@ -69,6 +74,7 @@ namespace BidrumStar.Selection
         private float _scroll;
         private float _otherSongOpacity = 1;
         private bool _isConfirmed; // Whether the chart is confirmed too
+        private float _playTime; // When the confirmed chart is played
         private float _confirmedTime = float.NegativeInfinity; // When a song or a chart is confirmed last
 
         private SongData SelectedSong => _songs[Modulo(_scrollTarget, _songs.Count)];
@@ -98,10 +104,12 @@ namespace BidrumStar.Selection
             emptyMessage.gameObject.SetActive(isEmpty);
             emptyMessage.text = Texts.Get("selection.no-songs", SongDataLoader.SongsDirectory);
             songCounter.gameObject.SetActive(!isEmpty);
+            timer.gameObject.SetActive(!isEmpty);
             if (!isEmpty)
             {
                 SelectSong(0);
                 SetSelectingChart(false);
+                timer.Restart();
             }
         }
 
@@ -115,8 +123,12 @@ namespace BidrumStar.Selection
             if (!_isConfirmed)
             {
                 ProcessInput();
+                if (!_isConfirmed && timer.IsFinished)
+                {
+                    SelectRandomChart();
+                }
             }
-            else if (Time.unscaledTime - _confirmedTime >= confirmDuration)
+            else if (Time.unscaledTime >= _playTime)
             {
                 enabled = false; // The scene is changed in the next frame
                 SceneManager.LoadScene(SceneNames.SongChartPlayer);
@@ -194,11 +206,43 @@ namespace BidrumStar.Selection
             }
             else
             {
-                GameContext.CurrentlyPlayingSongId = SelectedSong.Id;
-                GameContext.CurrentlyPlayingSongChartLevel = _charts[_chartIndex].Level;
-                _isConfirmed = true;
-                _confirmedTime = Time.unscaledTime;
+                ConfirmChart(confirmDuration);
             }
+        }
+
+        private void ConfirmChart(float delay)
+        {
+            GameContext.CurrentlyPlayingSongId = SelectedSong.Id;
+            GameContext.CurrentlyPlayingSongChartLevel = _charts[_chartIndex].Level;
+            timer.Stop();
+            _isConfirmed = true;
+            _confirmedTime = Time.unscaledTime;
+            _playTime = _confirmedTime + delay;
+        }
+
+        /// <summary>Plays a random chart of the song if it's already confirmed, or of all songs otherwise.</summary>
+        private void SelectRandomChart()
+        {
+            if (!_isSelectingChart)
+            {
+                // Every chart has the same chance, so a song with more charts is selected more often
+                var songIndexes = Enumerable.Range(0, _songs.Count)
+                    .SelectMany(i => Enumerable.Repeat(i, _songs[i].Charts.Count))
+                    .ToList();
+                if (songIndexes.Count == 0)
+                {
+                    return; // There's nothing to play
+                }
+
+                var songIndex = songIndexes[Random.Range(0, songIndexes.Count)];
+                SelectSong(_scrollTarget + songIndex - Modulo(_scrollTarget, _songs.Count));
+            }
+
+            settingsScreen.Close();
+            SetSelectingChart(true);
+            _chartIndex = Random.Range(0, _charts.Count);
+            RenderLevels();
+            ConfirmChart(randomChartDuration);
         }
 
         private void SelectSong(int scrollTarget)
