@@ -17,6 +17,16 @@ namespace BidrumStar.Songs
         public string Artist;
 
         /// <summary>
+        /// The path of the music (ogg, mp3 or wav), or null if there's none.
+        /// It's either an absolute path or a path relative to the StreamingAssets folder.
+        /// </summary>
+        [JsonProperty("music")]
+        public string Music;
+
+        [JsonIgnore]
+        public string MusicUrl => GetUrl(Music);
+
+        /// <summary>
         /// The path of the background video, or null if there's none.
         /// It's either an absolute path or a path relative to the StreamingAssets folder.
         /// </summary>
@@ -24,12 +34,17 @@ namespace BidrumStar.Songs
         public string BackgroundVideo;
 
         [JsonIgnore]
-        public string BackgroundVideoUrl => string.IsNullOrEmpty(BackgroundVideo)
-            ? null
-            : Path.Combine(Application.streamingAssetsPath, BackgroundVideo); // An absolute path is kept as it is
+        public string BackgroundVideoUrl => GetUrl(BackgroundVideo);
 
         [JsonProperty("charts", Required = Required.Always)]
         public List<ChartData> Charts = new();
+
+        private static string GetUrl(string path)
+        {
+            return string.IsNullOrEmpty(path)
+                ? null
+                : Path.Combine(Application.streamingAssetsPath, path); // An absolute path is kept as it is
+        }
     }
 
     [Serializable]

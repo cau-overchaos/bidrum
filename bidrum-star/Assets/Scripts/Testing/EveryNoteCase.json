@@ -1,6 +1,7 @@
 {
   "title": "Every note case",
   "artist": "Test",
+  "music": "Songs/EveryNoteCase/music.ogg",
   "backgroundVideo": "Songs/EveryNoteCase/video.webm",
   "charts": [
     {
