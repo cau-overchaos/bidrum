@@ -38,6 +38,7 @@ namespace BidrumStar.Playing
         private readonly List<DisplayedNote> _notes = new();
         private readonly List<DisplayedHitNote> _displayedHitNotes = new();
         private readonly List<DisplayedBeatGuideline> _beatGuidelines = new();
+        private readonly List<DisplayedBeatBand> _beatBands = new();
         private readonly List<HitNote> _hitNotes = new();
         private readonly List<MissedHold> _missedHolds = new();
 
@@ -54,6 +55,7 @@ namespace BidrumStar.Playing
         public IReadOnlyList<DisplayedNote> Notes => _notes;
         public IReadOnlyList<DisplayedHitNote> HitNotes => _displayedHitNotes;
         public IReadOnlyList<DisplayedBeatGuideline> BeatGuidelines => _beatGuidelines;
+        public IReadOnlyList<DisplayedBeatBand> BeatBands => _beatBands;
         public DisplayedAccuracy? Accuracy { get; private set; }
         public DisplayedCombo? Combo { get; private set; }
         public int Health { get; private set; }
@@ -92,6 +94,7 @@ namespace BidrumStar.Playing
             UpdateNotes(tick);
             UpdateHitNotes(tick);
             UpdateBeatGuidelines(tick);
+            UpdateBeatBands(tick);
             UpdateBackgroundVideo(tick);
             return result;
         }
@@ -230,6 +233,29 @@ namespace BidrumStar.Playing
                 }
 
                 _beatGuidelines.Add(new DisplayedBeatGuideline((float)position, beat % 2 == 0));
+            }
+        }
+
+        private void UpdateBeatBands(double tick)
+        {
+            _beatBands.Clear();
+            if (_bpm <= 0)
+            {
+                return;
+            }
+
+            // Even beats are lighter. The last one that passed is included, because the lane goes on after the line.
+            var beatDuration = 60000 / _bpm;
+            var currentBeat = (long)Math.Floor(Math.Max(tick, 0) / beatDuration);
+            for (var beat = Math.Max(currentBeat - currentBeat % 2 - 2, 0); ; beat += 2)
+            {
+                var position = GetPosition(beat * beatDuration, tick);
+                if (position > MaxDisplayDistance)
+                {
+                    break;
+                }
+
+                _beatBands.Add(new DisplayedBeatBand((float)position, (float)(position + DistancePerBeat)));
             }
         }
 

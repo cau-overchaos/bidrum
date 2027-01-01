@@ -15,6 +15,7 @@ namespace BidrumStar.Playing
         IReadOnlyList<DisplayedHitNote> HitNotes { get; }
 
         IReadOnlyList<DisplayedBeatGuideline> BeatGuidelines { get; }
+        IReadOnlyList<DisplayedBeatBand> BeatBands { get; }
 
         /// <summary>Null if there's no accuracy to display.</summary>
         DisplayedAccuracy? Accuracy { get; }

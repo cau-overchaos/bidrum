@@ -88,6 +88,19 @@ namespace BidrumStar.Playing
         }
     }
 
+    /// <summary>A beat whose background is lighter, so that the beats look alternating.</summary>
+    public readonly struct DisplayedBeatBand
+    {
+        public float StartPosition { get; }
+        public float EndPosition { get; }
+
+        public DisplayedBeatBand(float startPosition, float endPosition)
+        {
+            StartPosition = startPosition;
+            EndPosition = endPosition;
+        }
+    }
+
     /// <summary>A background video (BGA) and its current position.</summary>
     public readonly struct DisplayedBackgroundVideo
     {

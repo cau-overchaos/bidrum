@@ -26,6 +26,9 @@ namespace BidrumStar.Playing
         public static IReadOnlyList<DisplayedBeatGuideline> BeatGuidelines =>
             _dataPresenter?.BeatGuidelines ?? Array.Empty<DisplayedBeatGuideline>();
 
+        public static IReadOnlyList<DisplayedBeatBand> BeatBands =>
+            _dataPresenter?.BeatBands ?? Array.Empty<DisplayedBeatBand>();
+
         public static DisplayedAccuracy? Accuracy => _dataPresenter?.Accuracy;
         public static DisplayedCombo? Combo => _dataPresenter?.Combo;
         public static int Health => _dataPresenter?.Health ?? 0;

@@ -120,6 +120,7 @@ namespace BidrumStar.Playing
 
         private static void RenderPane(ChartPlayerPane pane)
         {
+            pane.RenderBeatBands(ChartPlayerController.BeatBands);
             pane.RenderBeatGuidelines(ChartPlayerController.BeatGuidelines);
             pane.RenderNotes(ChartPlayerController.Notes);
             pane.RenderHitNotes(ChartPlayerController.HitNotes);

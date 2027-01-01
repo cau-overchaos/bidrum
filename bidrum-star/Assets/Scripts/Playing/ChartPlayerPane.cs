@@ -38,7 +38,12 @@ namespace BidrumStar.Playing
         [SerializeField] private Color evenBeatColor = new(1, 1, 1, 0.24f);
         [SerializeField] private Color oddBeatColor = new(1, 1, 1, 0.12f);
 
+        [Header("Beat bands (the lighter background of every other beat)")]
+        [SerializeField] private Image beatBandPrefab;
+        [SerializeField] private RectTransform beatBands;
+
         private ViewPool<Image> _beatGuidelinePool;
+        private ViewPool<Image> _beatBandPool;
         private float _lastPressedTime = float.NegativeInfinity;
 
         // Notes come from the outside of the screen toward the center
@@ -49,6 +54,7 @@ namespace BidrumStar.Playing
             topLine.Initialize();
             bottomLine.Initialize();
             _beatGuidelinePool = new ViewPool<Image>(beatGuidelinePrefab, beatGuidelines);
+            _beatBandPool = new ViewPool<Image>(beatBandPrefab, beatBands);
         }
 
         /// <param name="isPressed">Whether any stick is touching this pane.</param>
@@ -143,6 +149,20 @@ namespace BidrumStar.Playing
             }
 
             _beatGuidelinePool.End();
+        }
+
+        public void RenderBeatBands(IReadOnlyList<DisplayedBeatBand> bands)
+        {
+            _beatBandPool.Begin();
+            for (var i = 0; i < bands.Count; i++)
+            {
+                var band = bands[i];
+                var rect = _beatBandPool.Next().rectTransform;
+                rect.anchoredPosition = new Vector2(GetX((band.StartPosition + band.EndPosition) / 2), 0);
+                rect.sizeDelta = new Vector2((band.EndPosition - band.StartPosition) * noteWidth, 0);
+            }
+
+            _beatBandPool.End();
         }
 
         private ChartPlayerLine GetLine(StickType stick)
