@@ -22,8 +22,12 @@ namespace BidrumStar.Playing
         /// <summary>Whether it's a hold note which was released early or never hit.</summary>
         public bool IsMissed { get; }
 
+        /// <summary>Whether the other stick has a note which starts at the same timing.</summary>
+        public bool IsSimultaneous { get; }
+
         public DisplayedNote(StickType stickType, PaneType paneType, float startPosition,
-            float? endPosition = null, bool? holding = null, bool isMissed = false)
+            float? endPosition = null, bool? holding = null, bool isMissed = false,
+            bool isSimultaneous = false)
         {
             StickType = stickType;
             PaneType = paneType;
@@ -31,6 +35,7 @@ namespace BidrumStar.Playing
             EndPosition = endPosition;
             Holding = holding;
             IsMissed = isMissed;
+            IsSimultaneous = isSimultaneous;
         }
     }
 

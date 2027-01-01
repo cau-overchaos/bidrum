@@ -165,7 +165,8 @@ namespace BidrumStar.Playing
 
                 _notes.Add(note.Duration.HasValue
                     ? CreateHold(note, position, tick)
-                    : new DisplayedNote(note.Stick, note.Pane, (float)position));
+                    : new DisplayedNote(note.Stick, note.Pane, (float)position,
+                        isSimultaneous: note.IsSimultaneous));
             }
         }
 
@@ -184,7 +185,7 @@ namespace BidrumStar.Playing
         {
             var endPosition = Math.Max(GetPosition(note.EndTiming.Value, tick), startPosition);
             return new DisplayedNote(note.Stick, note.Pane, (float)startPosition, (float)endPosition, holding,
-                isMissed);
+                isMissed, note.IsSimultaneous);
         }
 
         private void UpdateHitNotes(double tick)
@@ -195,7 +196,8 @@ namespace BidrumStar.Playing
                 var position = note.Duration.HasValue ? 0 : GetPosition(note.Timing, tick);
                 _hitNotes.Add(new HitNote
                 {
-                    Note = new DisplayedNote(note.Stick, note.Pane, (float)position),
+                    Note = new DisplayedNote(note.Stick, note.Pane, (float)position,
+                        isSimultaneous: note.IsSimultaneous),
                     Tick = tick,
                 });
             }

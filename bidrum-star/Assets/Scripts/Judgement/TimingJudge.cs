@@ -28,6 +28,9 @@ namespace BidrumStar.Judgement
             /// <summary>Hold duration in milliseconds, or null if it's a normal note.</summary>
             public int? Duration;
 
+            /// <summary>Whether the other stick has a note which starts at the same timing.</summary>
+            public bool IsSimultaneous;
+
             /// <summary>The combo increases at this interval in milliseconds while a hold note is held.</summary>
             public double ComboInterval;
 
@@ -80,14 +83,18 @@ namespace BidrumStar.Judgement
 
         public TimingJudge(ChartData chart)
         {
-            _pendingNotes = chart.Chunks
+            var chunks = chart.Chunks
                 .Where(chunk => chunk.Type == ChunkType.Note && chunk.Note != null && chunk.Timing.HasValue)
+                .ToList();
+            var sticksByTiming = chunks.ToLookup(chunk => chunk.Timing.Value, chunk => chunk.Note.StickType);
+            _pendingNotes = chunks
                 .Select(chunk => new PendingNote
                 {
                     Stick = chunk.Note.StickType,
                     Pane = chunk.Note.PaneType,
                     Timing = chunk.Timing.Value,
                     Duration = chunk.Note.Duration,
+                    IsSimultaneous = sticksByTiming[chunk.Timing.Value].Any(stick => stick != chunk.Note.StickType),
                     ComboInterval = chunk.Note.BeatPerCombo * 60000 / chart.Bpm,
                 })
                 .OrderBy(note => note.Timing)

@@ -1122,12 +1122,16 @@ MonoBehaviour:
   topLine:
     notePrefab: {fileID: 7998972487084055916, guid: 980ac7a3e5580842fbac18f4bd6c1ecd, type: 3}
     holdPrefab: {fileID: 7286397618583427315, guid: 76e4c947ef2f1fd009a2616c42703aa2, type: 3}
+    simultaneousNoteSprite: {fileID: 21300000, guid: 8787448db8694c8090aa28c9c6916916, type: 3}
+    simultaneousHoldSprite: {fileID: 21300000, guid: a27a8ae4ea274e2bb76886af44704cd3, type: 3}
     notes: {fileID: 1750626879998726250}
     holds: {fileID: 1738579935002521282}
     hitNotes: {fileID: 268607334875025219}
   bottomLine:
     notePrefab: {fileID: 1105772217442512377, guid: aac37b86b648e4bb5b86030adcf31877, type: 3}
     holdPrefab: {fileID: 3260286809833764954, guid: 0e38ae2efe14b94fa9dfb24c5da9d680, type: 3}
+    simultaneousNoteSprite: {fileID: 21300000, guid: 4788318c2eb3472f94f485d396214be9, type: 3}
+    simultaneousHoldSprite: {fileID: 21300000, guid: 49ec26ee20f84fe4a0c8b39772de86fe, type: 3}
     notes: {fileID: 8479962549455198105}
     holds: {fileID: 3205930889962644453}
     hitNotes: {fileID: 7183478911349142368}
@@ -2264,12 +2268,16 @@ MonoBehaviour:
   topLine:
     notePrefab: {fileID: 7998972487084055916, guid: 980ac7a3e5580842fbac18f4bd6c1ecd, type: 3}
     holdPrefab: {fileID: 7286397618583427315, guid: 76e4c947ef2f1fd009a2616c42703aa2, type: 3}
+    simultaneousNoteSprite: {fileID: 21300000, guid: 8787448db8694c8090aa28c9c6916916, type: 3}
+    simultaneousHoldSprite: {fileID: 21300000, guid: a27a8ae4ea274e2bb76886af44704cd3, type: 3}
     notes: {fileID: 7821466370409161582}
     holds: {fileID: 6175884916550491921}
     hitNotes: {fileID: 2896389628832719312}
   bottomLine:
     notePrefab: {fileID: 1105772217442512377, guid: aac37b86b648e4bb5b86030adcf31877, type: 3}
     holdPrefab: {fileID: 3260286809833764954, guid: 0e38ae2efe14b94fa9dfb24c5da9d680, type: 3}
+    simultaneousNoteSprite: {fileID: 21300000, guid: 4788318c2eb3472f94f485d396214be9, type: 3}
+    simultaneousHoldSprite: {fileID: 21300000, guid: 49ec26ee20f84fe4a0c8b39772de86fe, type: 3}
     notes: {fileID: 8923319112323222488}
     holds: {fileID: 1357715486095301850}
     hitNotes: {fileID: 1560579755747661249}

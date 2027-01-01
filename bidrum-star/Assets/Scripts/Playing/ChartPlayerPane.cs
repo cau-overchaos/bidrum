@@ -79,6 +79,7 @@ namespace BidrumStar.Playing
                 {
                     var line = GetLine(note.StickType);
                     var view = line.Notes.Next();
+                    view.sprite = line.GetNoteSprite(note);
                     view.rectTransform.anchoredPosition = new Vector2(GetX(note.StartPosition), 0);
                     view.color = note.IsMissed ? missedHoldColor : Color.white;
 
@@ -98,6 +99,7 @@ namespace BidrumStar.Playing
         private void RenderHold(ChartPlayerLine line, DisplayedNote note, float length)
         {
             var view = line.Holds.Next();
+            view.sprite = line.GetHoldSprite(note);
             var rect = view.rectTransform;
             rect.anchoredPosition = new Vector2(GetX(note.StartPosition), 0);
             rect.sizeDelta = new Vector2(length * noteWidth, rect.sizeDelta.y);
@@ -117,7 +119,9 @@ namespace BidrumStar.Playing
                 if (note.PaneType == paneType)
                 {
                     var progress = Easing.CircOut(hitNotes[i].DisplayProgress);
-                    var view = GetLine(note.StickType).HitNotes.Next();
+                    var line = GetLine(note.StickType);
+                    var view = line.HitNotes.Next();
+                    view.sprite = line.GetNoteSprite(note);
                     view.rectTransform.anchoredPosition =
                         new Vector2(GetX(note.StartPosition), hitNoteRise * progress);
                     view.canvasRenderer.SetAlpha(1 - progress);
