@@ -51,12 +51,20 @@ namespace BidrumStar.Songs
             return songs;
         }
 
+        /// <param name="songId">The <see cref="SongData.Id"/> of the song.</param>
+        /// <inheritdoc cref="Load"/>
+        public static SongData LoadById(string songId)
+        {
+            return Load(Path.Combine(SongsDirectory, songId));
+        }
+
         /// <param name="directory">The folder of the song.</param>
         /// <exception cref="JsonException">The JSON is malformed or doesn't match the song schema.</exception>
         /// <exception cref="IOException">The file can't be read.</exception>
         public static SongData Load(string directory)
         {
             var song = SongJsonParser.Parse(File.ReadAllText(Path.Combine(directory, SongFileName)));
+            song.Id = new DirectoryInfo(directory).Name;
             song.CoverImage = GetAbsolutePath(directory, song.CoverImage);
             song.Music = GetAbsolutePath(directory, song.Music);
             song.BackgroundVideo = GetAbsolutePath(directory, song.BackgroundVideo);

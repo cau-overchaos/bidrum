@@ -10,6 +10,10 @@ namespace BidrumStar.Songs
     [Serializable]
     public class SongData
     {
+        /// <summary>The folder name of the song, or null if it isn't loaded from a folder.</summary>
+        [JsonIgnore]
+        public string Id;
+
         [JsonProperty("title", Required = Required.Always)]
         public string Title;
 

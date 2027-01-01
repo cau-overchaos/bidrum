@@ -1,19 +1,21 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using BidrumStar.Inputs;
 using BidrumStar.Songs;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace BidrumStar.Selection
 {
     /// <summary>
-    /// Lets the player select a song and the level of its chart. The list is circular.
+    /// Lets the player select a song and the level of its chart, and plays it. The list is circular.
     /// See <see cref="SongSelectionInput"/> for the controls.
     /// </summary>
     public class SongSelection : MonoBehaviour
     {
+        private const string SongChartPlayerSceneName = "SongChartPlayer";
+
         /// <summary>The cards farther than this from the selected one are hidden.</summary>
         private const int VisibleDistance = 4;
 
@@ -50,10 +52,8 @@ namespace BidrumStar.Selection
         private int _chartIndex;
         private int _scrollTarget; // Not limited to the number of the songs, because the list is circular
         private float _scroll;
-        private float _confirmedTime = float.NegativeInfinity;
-
-        /// <summary>Raised with the selected song and the level of its chart when the player confirms them.</summary>
-        public event Action<SongData, int> Confirmed;
+        private bool _isConfirmed;
+        private float _confirmedTime;
 
         private SongData SelectedSong => _songs[Modulo(_scrollTarget, _songs.Count)];
 
@@ -90,7 +90,16 @@ namespace BidrumStar.Selection
                 return;
             }
 
-            ProcessInput();
+            if (!_isConfirmed)
+            {
+                ProcessInput();
+            }
+            else if (Time.unscaledTime - _confirmedTime >= confirmDuration)
+            {
+                enabled = false; // The scene is changed in the next frame
+                SceneManager.LoadScene(SongChartPlayerSceneName);
+            }
+
             _scroll = Mathf.Lerp(_scroll, _scrollTarget, 1 - Mathf.Exp(-scrollSpeed * Time.unscaledDeltaTime));
             RenderCards();
         }
@@ -119,8 +128,7 @@ namespace BidrumStar.Selection
                     SelectChart(_chartIndex + 1);
                     break;
                 case SongSelectionCommand.Confirm when _charts.Count > 0:
-                    _confirmedTime = Time.unscaledTime;
-                    Confirmed?.Invoke(SelectedSong, _charts[_chartIndex].Level);
+                    Confirm();
                     break;
             }
         }
@@ -153,11 +161,19 @@ namespace BidrumStar.Selection
             }
         }
 
+        private void Confirm()
+        {
+            GameContext.CurrentlyPlayingSongId = SelectedSong.Id;
+            GameContext.CurrentlyPlayingSongChartLevel = _charts[_chartIndex].Level;
+            _isConfirmed = true;
+            _confirmedTime = Time.unscaledTime;
+        }
+
         private void RenderCards()
         {
             var halfCount = _cards.Count / 2f;
-            var confirmProgress = Mathf.Clamp01((Time.unscaledTime - _confirmedTime) / confirmDuration);
-            var selectedScale = Mathf.Lerp(confirmScale, 1, confirmProgress);
+            var confirmProgress = (Time.unscaledTime - _confirmedTime) / confirmDuration;
+            var selectedScale = _isConfirmed ? Mathf.Lerp(confirmScale, 1, confirmProgress) : 1;
 
             for (var i = 0; i < _cards.Count; i++)
             {
