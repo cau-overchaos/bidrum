@@ -1,5 +1,5 @@
-# Bidrum start
-**Bidrum star** is a rhythm game with janggu(korean traditional drum)-like controller.
+# Bidrum Star
+**Bidrum Star** is a rhythm game with janggu(korean traditional drum)-like controller.
 
 ## Keyboard keys
 Keyboard keys: D, E, I, J
