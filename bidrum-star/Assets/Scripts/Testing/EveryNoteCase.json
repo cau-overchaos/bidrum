@@ -48,7 +48,7 @@
         {"type": "note", "timing": 21000, "note": {"stickType": "RightStick", "paneType": "RightPane", "duration": 600}},
         {"type": "note", "timing": 22000, "note": {"stickType": "LeftStick", "paneType": "RightPane", "duration": 600}},
         {"type": "note", "timing": 22000, "note": {"stickType": "RightStick", "paneType": "RightPane", "duration": null}},
-        {"type": "note", "timing": 23000, "note": {"stickType": "LeftStick", "paneType": "RightPane", "duration": 600}},
+        {"type": "note", "timing": 23000, "note": {"stickType": "LeftStick", "paneType": "RightPane", "duration": 600, "beatPerCombo": 0.5}},
         {"type": "note", "timing": 23000, "note": {"stickType": "RightStick", "paneType": "RightPane", "duration": 600}}
       ]
     }

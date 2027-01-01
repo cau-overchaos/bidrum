@@ -28,6 +28,9 @@ namespace BidrumStar.Judgement
             /// <summary>Hold duration in milliseconds, or null if it's a normal note.</summary>
             public int? Duration;
 
+            /// <summary>The combo increases at this interval in milliseconds while a hold note is held.</summary>
+            public double ComboInterval;
+
             /// <summary>The timing until which a hold note must be held, or null if it's a normal note.</summary>
             public double? EndTiming => Timing + Duration;
         }
@@ -38,6 +41,9 @@ namespace BidrumStar.Judgement
             public PendingNote Note;
             public HitAccuracy StartAccuracy;
             public long StartScore;
+
+            /// <summary>How many times the combo is increased by holding.</summary>
+            public int ComboCount;
         }
 
         // Notes that aren't judged yet, sorted by timing
@@ -82,6 +88,7 @@ namespace BidrumStar.Judgement
                     Pane = chunk.Note.PaneType,
                     Timing = chunk.Timing.Value,
                     Duration = chunk.Note.Duration,
+                    ComboInterval = chunk.Note.BeatPerCombo * 60000 / chart.Bpm,
                 })
                 .OrderBy(note => note.Timing)
                 .ToList();
@@ -92,6 +99,9 @@ namespace BidrumStar.Judgement
         /// A keydown is judged by when it started, not by <paramref name="tick"/>.
         /// A hold note is judged by its start timing. If the stick leaves the pane before the end of the note,
         /// the note is changed to a miss. Releasing late doesn't matter.
+        /// The combo increases at the start of a hold note, every <see cref="NoteData.BeatPerCombo"/> beats while
+        /// it's held, and once more when it's held until the end.
+        /// Only the start changes the score and the health, unless the note becomes a miss.
         /// </remarks>
         /// <param name="leftStick">The input of the left stick, or null if it touches nothing.</param>
         /// <param name="rightStick">The input of the right stick, or null if it touches nothing.</param>
@@ -225,12 +235,17 @@ namespace BidrumStar.Judgement
             {
                 activeHold = null;
                 _completedNotes.Add(hold.Note);
+                IncreaseCombo(GetHoldComboCount(hold.Note, tick) - hold.ComboCount + 1);
                 return false;
             }
 
             // A keydown on the same pane means that the stick was released in the meantime
             if (stick?.Type == StickInputType.KeyPress && stick?.Pane == hold.Note.Pane)
             {
+                var comboCount = GetHoldComboCount(hold.Note, tick);
+                IncreaseCombo(comboCount - hold.ComboCount);
+                hold.ComboCount = comboCount;
+                activeHold = hold;
                 return false;
             }
 
@@ -243,19 +258,48 @@ namespace BidrumStar.Judgement
             return true;
         }
 
+        /// <summary>
+        /// How many times the combo should have been increased by holding the note until the tick.
+        /// The start and the end of the note aren't included.
+        /// </summary>
+        private static int GetHoldComboCount(PendingNote note, double tick)
+        {
+            if (!(note.ComboInterval > 0))
+            {
+                return 0;
+            }
+
+            // The duration is rounded to milliseconds, so a beat less than 1 ms before the end is the end itself
+            var max = Math.Ceiling((note.Duration.Value - 1) / note.ComboInterval) - 1;
+            var count = Math.Floor((tick - note.Timing) / note.ComboInterval);
+            return (int)Math.Max(Math.Min(count, max), 0);
+        }
+
         /// <summary>Updates the count, combo and health.</summary>
         private void ApplyAccuracy(HitAccuracy accuracy)
         {
             _counts[(int)accuracy]++;
 
-            _combo = accuracy >= HitAccuracy.Bad ? 0 : _combo + 1;
-            _maxCombo = Math.Max(_maxCombo, _combo);
+            if (accuracy >= HitAccuracy.Bad)
+            {
+                _combo = 0;
+            }
+            else
+            {
+                IncreaseCombo(1);
+            }
 
             // Health never recovers once it reaches zero
             if (_health > 0)
             {
                 _health = Math.Clamp(_health + GetHealthChange(accuracy), 0, DefaultHealth);
             }
+        }
+
+        private void IncreaseCombo(int count)
+        {
+            _combo += count;
+            _maxCombo = Math.Max(_maxCombo, _combo);
         }
 
         /// <summary>

@@ -48,6 +48,8 @@ namespace BidrumStar.Playing
         private TimingJudge.PendingNote? _rightHold;
         private HitAccuracy? _lastAccuracy;
         private double _lastAccuracyTick;
+        private int _lastCombo;
+        private double _lastComboTick = double.NegativeInfinity;
 
         public IReadOnlyList<DisplayedNote> Notes => _notes;
         public IReadOnlyList<DisplayedHitNote> HitNotes => _displayedHitNotes;
@@ -102,17 +104,20 @@ namespace BidrumStar.Playing
                 _lastAccuracyTick = tick;
             }
 
-            var progress = (float)((tick - _lastAccuracyTick) / AccuracyDisplayDuration);
-            if (_lastAccuracy.HasValue && progress <= 1)
+            // The combo also increases without an accuracy, when a hold note is completed
+            if (result.Accuracy.HasValue || result.CurrentCombo != _lastCombo)
             {
-                Accuracy = new DisplayedAccuracy(_lastAccuracy.Value, progress);
-                Combo = new DisplayedCombo(result.CurrentCombo, progress);
+                _lastCombo = result.CurrentCombo;
+                _lastComboTick = tick;
             }
-            else
-            {
-                Accuracy = null;
-                Combo = null;
-            }
+
+            var accuracyProgress = (float)((tick - _lastAccuracyTick) / AccuracyDisplayDuration);
+            Accuracy = _lastAccuracy.HasValue && accuracyProgress <= 1
+                ? new DisplayedAccuracy(_lastAccuracy.Value, accuracyProgress)
+                : null;
+
+            var comboProgress = (float)((tick - _lastComboTick) / AccuracyDisplayDuration);
+            Combo = comboProgress <= 1 ? new DisplayedCombo(_lastCombo, comboProgress) : null;
         }
 
         private void UpdateMissedHolds(double tick)

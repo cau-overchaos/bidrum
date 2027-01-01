@@ -96,6 +96,12 @@ namespace BidrumStar.Songs
         /// <summary>Hold duration in milliseconds. Null means a normal note, otherwise a hold note.</summary>
         [JsonProperty("duration")]
         public int? Duration;
+
+        /// <summary>
+        /// The combo increases every this many beats while a hold note is held. It's ignored for a normal note.
+        /// </summary>
+        [JsonProperty("beatPerCombo", NullValueHandling = NullValueHandling.Ignore)]
+        public double BeatPerCombo = 16;
     }
 
     public enum LevelCategory
