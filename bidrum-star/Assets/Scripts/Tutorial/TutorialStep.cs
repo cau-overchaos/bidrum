@@ -16,7 +16,7 @@ namespace BidrumStar.Tutorial
         private const double HoldInterval = 2500;
         private const int HoldDuration = 1500;
         private const double DemoEndDelay = 1000;
-        private const double PracticeEndDelay = 1500; // A note is judged as a miss 600 ms after its timing
+        private const double PracticeEndDelay = 1500; // A note is judged as a miss 198 ms after its timing
 
         /// <summary>The key of the message, for <see cref="Texts.Get"/>.</summary>
         public string MessageKey { get; private set; }
