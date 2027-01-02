@@ -26,6 +26,7 @@ namespace BidrumStar.Playing
         [SerializeField] private ChartPlayerCoverImage coverImage;
         [Tooltip("Covers the background to darken it, if the player wants")]
         [SerializeField] private Image backgroundDim;
+        [SerializeField] private HitSoundPlayer hitSound;
 
         [Header("Janggu")]
         [SerializeField] private RectTransform janggu;
@@ -63,7 +64,10 @@ namespace BidrumStar.Playing
         public bool IsVideoLoaded => ChartPlayerController.BackgroundVideo is not { } video ||
             backgroundVideo.IsLoaded(video);
 
-        /// <summary>Updates the input effect. Pass null for a stick which touches nothing.</summary>
+        /// <summary>
+        /// Updates the input effect and plays the hit sound. Call this once every frame.
+        /// Pass null for a stick which touches nothing.
+        /// </summary>
         public void SetStickInput(StickInput? leftStick, StickInput? rightStick)
         {
             if (leftStick?.Type == StickInputType.KeyDown || rightStick?.Type == StickInputType.KeyDown)
@@ -71,6 +75,7 @@ namespace BidrumStar.Playing
                 _lastHitTime = Time.time;
             }
 
+            hitSound.Process(leftStick, rightStick);
             _leftStick = leftStick?.Pane;
             _rightStick = rightStick?.Pane;
         }
