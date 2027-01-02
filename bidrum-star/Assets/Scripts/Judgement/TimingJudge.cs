@@ -9,12 +9,12 @@ namespace BidrumStar.Judgement
     /// <summary>Judges the timing accuracy of drum hits while a chart is played.</summary>
     public class TimingJudge
     {
-        // Judgement windows in milliseconds, e.g. 10 means -10ms ~ +10ms
-        private const double PPPPerfectTiming = 10;
-        private const double PerfectTiming = 40;
-        private const double GreatTiming = 70;
-        private const double GoodTiming = 200;
-        private const double BadTiming = 600;
+        // Judgement windows in milliseconds, e.g. 33 means -33ms ~ +33ms
+        private const double PPPPerfectTiming = 33;
+        private const double PerfectTiming = 66;
+        private const double GreatTiming = 99;
+        private const double GoodTiming = 132;
+        private const double BadTiming = 198;
 
         internal const int DefaultHealth = 1000;
         private const int MaxScorePerNote = 1000;
