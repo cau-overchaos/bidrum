@@ -1,0 +1,562 @@
+fileFormatVersion: 2
+guid: f53498b275c10ec5599d7cd5e51bc640
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5370011615973404837
+    second: GplLogo_0
+  - first:
+      213: -77091858865069846
+    second: GplLogo_1
+  - first:
+      213: -2049098197320758525
+    second: GplLogo_2
+  - first:
+      213: -6559750636289724156
+    second: GplLogo_3
+  - first:
+      213: 2424354548877995831
+    second: GplLogo_4
+  - first:
+      213: -5190145147102911055
+    second: GplLogo_5
+  - first:
+      213: 7815044449817428551
+    second: GplLogo_6
+  - first:
+      213: 5939452622816370002
+    second: GplLogo_7
+  - first:
+      213: 6970286260306752722
+    second: GplLogo_8
+  - first:
+      213: 5664054068250242481
+    second: GplLogo_9
+  - first:
+      213: 8468807485529715117
+    second: GplLogo_10
+  - first:
+      213: 2887629393746140167
+    second: GplLogo_11
+  - first:
+      213: -2128554040249297302
+    second: GplLogo_12
+  - first:
+      213: 5282400161374416735
+    second: GplLogo_13
+  - first:
+      213: -7519647117894742307
+    second: GplLogo_14
+  - first:
+      213: -4039816439451000392
+    second: GplLogo_15
+  - first:
+      213: -801064303878797343
+    second: GplLogo_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GplLogo_0
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 156
+        width: 1343
+        height: 541
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a0f0d9fc1d168a40800000000000000
+      internalID: 5370011615973404837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GplLogo_1
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 3
+        width: 99
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae0e541ec5d1eeef0800000000000000
+      internalID: -77091858865069846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GplLogo_2
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 95
+        width: 31
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30b8dcecb042093e0800000000000000
+      internalID: -2049098197320758525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GplLogo_3
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 3
+        width: 98
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 401fec42d8517f4a0800000000000000
+      internalID: -6559750636289724156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GplLogo_4
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 3
+        width: 104
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73fa97f0e9905a120800000000000000
+      internalID: 2424354548877995831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GplLogo_5
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 3
+        width: 73
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b5a63ebc76e8f7b0800000000000000
+      internalID: -5190145147102911055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GplLogo_6
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 3
+        width: 82
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 742814f658d947c60800000000000000
+      internalID: 7815044449817428551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GplLogo_7
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 3
+        width: 82
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25d5b3f11bc2d6250800000000000000
+      internalID: 5939452622816370002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GplLogo_8
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 3
+        width: 93
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d4be507c6e6bb060800000000000000
+      internalID: 6970286260306752722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GplLogo_9
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 3
+        width: 76
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bd69a66a23ca9e40800000000000000
+      internalID: 5664054068250242481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GplLogo_10
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 3
+        width: 48
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da1fa26d98f378570800000000000000
+      internalID: 8468807485529715117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GplLogo_11
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 3
+        width: 92
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70c173162abe21820800000000000000
+      internalID: 2887629393746140167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GplLogo_12
+      rect:
+        serializedVersion: 2
+        x: 825
+        y: 3
+        width: 72
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a66d7b1c06bd572e0800000000000000
+      internalID: -2128554040249297302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GplLogo_13
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 3
+        width: 82
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5f203c95fade4940800000000000000
+      internalID: 5282400161374416735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GplLogo_14
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 3
+        width: 83
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dde089d79c8d4a790800000000000000
+      internalID: -7519647117894742307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GplLogo_15
+      rect:
+        serializedVersion: 2
+        x: 1166
+        y: 3
+        width: 90
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b16db82a50bfe7c0800000000000000
+      internalID: -4039816439451000392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GplLogo_16
+      rect:
+        serializedVersion: 2
+        x: 1260
+        y: 3
+        width: 138
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e70f05824c02e4f0800000000000000
+      internalID: -801064303878797343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      GplLogo_0: 5370011615973404837
+      GplLogo_1: -77091858865069846
+      GplLogo_10: 8468807485529715117
+      GplLogo_11: 2887629393746140167
+      GplLogo_12: -2128554040249297302
+      GplLogo_13: 5282400161374416735
+      GplLogo_14: -7519647117894742307
+      GplLogo_15: -4039816439451000392
+      GplLogo_16: -801064303878797343
+      GplLogo_2: -2049098197320758525
+      GplLogo_3: -6559750636289724156
+      GplLogo_4: 2424354548877995831
+      GplLogo_5: -5190145147102911055
+      GplLogo_6: 7815044449817428551
+      GplLogo_7: 5939452622816370002
+      GplLogo_8: 6970286260306752722
+      GplLogo_9: 5664054068250242481
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

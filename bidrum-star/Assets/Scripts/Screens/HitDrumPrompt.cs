@@ -25,6 +25,10 @@ namespace BidrumStar.Screens
         private void Awake()
         {
             _text = GetComponent<TMP_Text>();
+        }
+
+        private void OnEnable()
+        {
             _startTime = Time.unscaledTime;
             _text.alpha = 0;
         }
