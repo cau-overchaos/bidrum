@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 292266807507448325}
   - component: {fileID: 413187937375181017}
   - component: {fileID: 2195879086170932213}
+  - component: {fileID: 5230737496567183845}
   m_Layer: 5
   m_Name: SettingCard
   m_TagString: Untagged
@@ -75,7 +76,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.12941177, g: 0.101960786, b: 0.22745098, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -129,10 +130,25 @@ MonoBehaviour:
   background: {fileID: 292266807507448325}
   title: {fileID: 8479589594375701498}
   value: {fileID: 4697710357726939193}
-  unselectedColor: {r: 0.17254902, g: 0.13725491, b: 0.28627452, a: 1}
-  selectedColor: {r: 1, g: 1, b: 1, a: 1}
-  textColor: {r: 0.95686275, g: 0.9411765, b: 1, a: 1}
-  selectedTextColor: {r: 0.078431375, g: 0.05882353, b: 0.14901961, a: 1}
+  unselectedColor: {r: 1, g: 1, b: 1, a: 1}
+  selectedColor: {r: 0.08627451, g: 0.19607843, b: 0.36078432, a: 1}
+  textColor: {r: 0.08627451, g: 0.19607843, b: 0.36078432, a: 1}
+  selectedTextColor: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &5230737496567183845
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3641974730658556091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0.086, g: 0.196, b: 0.36, a: 0.3}
+  m_EffectDistance: {x: 0, y: -5}
+  m_UseGraphicAlpha: 1
 --- !u!1 &5351861963625217746
 GameObject:
   m_ObjectHideFlags: 0

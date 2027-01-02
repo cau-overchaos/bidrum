@@ -162,7 +162,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.07058824, g: 0.05490196, b: 0.13333334, a: 1}
+  m_Color: {r: 0.8392157, g: 0.9019608, b: 0.9607843, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -255,7 +255,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.7019608, g: 0.6627451, b: 0.8, a: 1}
+  m_fontColor: {r: 0.18431373, g: 0.29411766, b: 0.47058824, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -377,7 +377,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.2901961, g: 0.24705882, b: 0.43137255, a: 1}
+  m_Color: {r: 0.49803922, g: 0.6392157, b: 0.78431374, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -456,7 +456,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.12941177, g: 0.101960786, b: 0.22745098, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -486,6 +486,7 @@ GameObject:
   - component: {fileID: 5114345890789893637}
   - component: {fileID: 7775343549226435693}
   - component: {fileID: 4235334727482889645}
+  - component: {fileID: 4299752404815160601}
   m_Layer: 5
   m_Name: SongCard
   m_TagString: Untagged
@@ -548,7 +549,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.3529412, g: 0.3019608, b: 0.5019608, a: 1}
+  m_Color: {r: 0.5529412, g: 0.7254902, b: 0.8784314, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -582,9 +583,24 @@ MonoBehaviour:
   title: {fileID: 4585600918764159153}
   artist: {fileID: 9173241769538211473}
   dim: {fileID: 6013294007976029475}
-  unselectedDim: 0.5
-  normalBorderColor: {r: 0.3529412, g: 0.3019608, b: 0.5019608, a: 1}
+  unselectedDim: 0.15
+  normalBorderColor: {r: 0.5529412, g: 0.7254902, b: 0.8784314, a: 1}
   selectedBorderColor: {r: 1, g: 0.58431375, b: 0, a: 1}
+--- !u!114 &4299752404815160601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8292004352559905117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0.086, g: 0.196, b: 0.36, a: 0.3}
+  m_EffectDistance: {x: 0, y: -5}
+  m_UseGraphicAlpha: 1
 --- !u!1 &8320645417457481218
 GameObject:
   m_ObjectHideFlags: 0
@@ -644,7 +660,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.07058824, g: 0.05490196, b: 0.13333334, a: 1}
+  m_Color: {r: 0.18431373, g: 0.29411766, b: 0.47058824, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -737,7 +753,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.95686275, g: 0.9411765, b: 1, a: 1}
+  m_fontColor: {r: 0.08627451, g: 0.19607843, b: 0.36078432, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
