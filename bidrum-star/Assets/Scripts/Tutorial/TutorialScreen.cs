@@ -14,6 +14,7 @@ namespace BidrumStar.Tutorial
     public class TutorialScreen : MonoBehaviour
     {
         [SerializeField] private TMP_Text message;
+        [SerializeField] private TutorialCharacter character;
         [SerializeField] private TutorialStickGuide stickGuide;
         [SerializeField] private TutorialExitGauge exitGauge;
 
@@ -79,6 +80,7 @@ namespace BidrumStar.Tutorial
             _stepIndex = index;
             _stepStartTime = Time.realtimeSinceStartupAsDouble;
             message.text = Texts.Get(Step.MessageKey);
+            character.MakeRoom(Step);
 
             // A presenter plays its chart only once
             _presenter = new SongPlayerDataPresenter(Step.Chart);
