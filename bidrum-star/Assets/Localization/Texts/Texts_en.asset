@@ -65,6 +65,7 @@ MonoBehaviour:
   - rid: 3086550178125840561
   - rid: 3086550178125840562
   - rid: 3086550178125840575
+  - rid: 3086550197851652181
   references:
     version: 2
     RefIds:
@@ -438,3 +439,10 @@ MonoBehaviour:
         m_Metadata:
           m_Items: []
         m_Value: RANK
+    - rid: 3086550197851652181
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 311281179299840
+        m_Metadata:
+          m_Items: []
+        m_Value: Demo playing

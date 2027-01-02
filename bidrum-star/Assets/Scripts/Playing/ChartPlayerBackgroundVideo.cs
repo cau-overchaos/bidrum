@@ -55,6 +55,13 @@ namespace BidrumStar.Playing
             };
         }
 
+        private void OnDisable()
+        {
+            // The player forgets the video when it's disabled, so load it again next time
+            Load(null);
+            _image.enabled = false;
+        }
+
         /// <summary>Whether the current video can't be played.</summary>
         public bool HasFailed => _hasFailed;
 

@@ -5,12 +5,14 @@ using UnityEngine.SceneManagement;
 namespace BidrumStar.Screens
 {
     /// <summary>
-    /// Makes the game fullscreen, repeats the copyright notices and the title, and starts a new game when any key is
-    /// pressed.
+    /// Makes the game fullscreen, repeats the copyright notices, the demo and the title, and starts a new game when
+    /// any key is pressed.
     /// </summary>
     public class TitleScreen : MonoBehaviour
     {
-        /// <summary>A screen in the loop, such as a copyright notice.</summary>
+        /// <summary>
+        /// A screen in the loop, such as a copyright notice. It can also end early by deactivating itself.
+        /// </summary>
         [Serializable]
         private struct LoopScreen
         {
@@ -64,7 +66,7 @@ namespace BidrumStar.Screens
             }
 
             _remainingTime -= Mathf.Min(Time.unscaledDeltaTime, MaxDeltaTime);
-            if (_remainingTime <= 0)
+            if (_remainingTime <= 0 || !screens[_screenIndex].screen.activeSelf)
             {
                 ShowScreen((_screenIndex + 1) % screens.Length);
             }

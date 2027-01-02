@@ -10,7 +10,7 @@ namespace BidrumStar.Playing
 {
     /// <summary>
     /// Plays a song: plays the music, reads the sticks, judges the notes and displays them on
-    /// <see cref="ChartPlayer"/>.
+    /// <see cref="ChartPlayer"/>. The notes can also be hit automatically.
     /// Call <see cref="Start"/>, and then <see cref="ProcessTick"/> every frame.
     /// Dispose it when it's not used anymore.
     /// </summary>
@@ -23,8 +23,9 @@ namespace BidrumStar.Playing
         private readonly string _backgroundVideoUrl;
         private readonly string _coverImageUrl;
         private readonly SongMusic _music; // Null if there's no music
-        private readonly KeyboardStickReader _stickReader;
+        private readonly KeyboardStickReader _stickReader; // Null if it's played automatically
 
+        private DemoStickReader _demoStickReader; // Null if the player should hit the notes
         private SongPlayerDataPresenter _presenter;
         private double _leadIn;
         private double _startTime;
@@ -38,8 +39,10 @@ namespace BidrumStar.Playing
         /// <summary>Whether the music is over, and the judgement of the last note was shown for a while.</summary>
         public bool IsSongFinished { get; private set; }
 
+        /// <param name="song">The song to play.</param>
+        /// <param name="isAutoplay">Whether the notes are hit automatically, instead of by the player.</param>
         /// <exception cref="ArgumentException">Two or more charts have the same level.</exception>
-        public SongPlayer(SongData song)
+        public SongPlayer(SongData song, bool isAutoplay = false)
         {
             foreach (var chart in song.Charts)
             {
@@ -53,7 +56,7 @@ namespace BidrumStar.Playing
             _backgroundVideoUrl = song.BackgroundVideoUrl;
             _coverImageUrl = song.CoverImageUrl;
             _music = song.MusicUrl != null ? new SongMusic(song.MusicUrl) : null;
-            _stickReader = new KeyboardStickReader();
+            _stickReader = isAutoplay ? null : new KeyboardStickReader();
         }
 
         /// <summary>
@@ -81,7 +84,8 @@ namespace BidrumStar.Playing
             _isLoading = true;
             IsSongFinished = false;
             _music?.Stop(settings.Rush);
-            _stickReader.Read(0); // Drop the keys pressed before the start
+            _stickReader?.Read(0); // Drop the keys pressed before the start
+            _demoStickReader = _stickReader == null ? new DemoStickReader(chart, settings.Rush) : null;
 
             // A presenter plays its chart only once
             _presenter = new SongPlayerDataPresenter(chart, _backgroundVideoUrl, _coverImageUrl, settings);
@@ -103,7 +107,7 @@ namespace BidrumStar.Playing
 
             var tick = Tick;
             _music?.Synchronize(tick / 1000);
-            var (leftStick, rightStick) = _stickReader.Read(tick);
+            var (leftStick, rightStick) = _demoStickReader?.Read(tick) ?? _stickReader.Read(tick);
             ChartPlayerController.SetStickInput(leftStick, rightStick);
             _presenter.Process(leftStick, rightStick, tick);
             IsSongFinished = tick >= _endTick && (_music == null || tick >= _music.Length * 1000);
@@ -120,7 +124,7 @@ namespace BidrumStar.Playing
         public void Dispose()
         {
             _music?.Dispose();
-            _stickReader.Dispose();
+            _stickReader?.Dispose();
             ChartPlayerController.SetStickInput(null, null);
             ChartPlayerController.SetDataPresenter(null);
         }
